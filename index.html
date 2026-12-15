@@ -75,6 +75,30 @@ label.sm{display:inline-block;padding:5px 10px;font-size:12px;border-radius:10px
 .ovc{background:var(--card);width:100%;max-width:640px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:16px}.ovc img{width:100%;border-radius:12px;margin-bottom:8px;display:block}
 .prev{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.prev img{width:64px;height:64px;object-fit:cover;border-radius:10px;display:block}
 .chk:disabled{opacity:1}
+.hj{font-size:13px;opacity:.92;margin:-12px 0 14px}
+.gls{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0}.gl{width:76px;text-align:center;position:relative}.gl .gt{font-size:11px;color:var(--mut);line-height:1.2}.gl .x{position:absolute;top:-4px;right:-2px;padding:0 4px;font-size:11px}
+.ev{display:flex;align-items:center;gap:8px;padding:9px 10px;margin:6px 0;border-radius:10px;background:color-mix(in srgb,var(--ac2) 55%,var(--card))}
+.wkc{border-top:1px solid var(--bd);padding:8px 0}.exf{display:flex;gap:6px;margin-top:6px}.exf input{width:0;flex:1;padding:7px}.exf input:first-child{flex:2.2}
+.hm{overflow-x:auto;padding-bottom:6px}.hg{display:grid;grid-auto-flow:column;grid-template-rows:14px repeat(7,12px);grid-auto-columns:12px;gap:3px;width:max-content}
+.ml{font-size:10px;color:var(--mut);white-space:nowrap}.hg i{width:12px;height:12px;border-radius:3px;background:var(--ac2)}
+.hg i.l1{background:color-mix(in srgb,var(--g1) 30%,var(--ac2))}.hg i.l2{background:color-mix(in srgb,var(--g1) 55%,var(--ac2))}.hg i.l3{background:color-mix(in srgb,var(--g1) 78%,var(--ac2))}.hg i.l4{background:var(--g1)}.hg i.lf{opacity:.3}
+.dh{margin:0 0 12px}.dn2{display:flex;align-items:center;gap:6px}
+.dl{position:relative;flex:1;min-width:0;text-align:center;line-height:1.25;cursor:pointer;display:flex;flex-direction:column;padding:2px 0}.dl b{font-size:15px}.dl span{font-size:12px}
+.dl input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.pb2{height:3px;background:var(--ac2);border-radius:9px;overflow:hidden;margin:8px 0 4px}.pb2 i{display:block;height:100%;background:linear-gradient(90deg,var(--g1),var(--g2));border-radius:9px;transition:width .4s}.cap{font-size:12px}
+.card{box-shadow:none;border-radius:16px;padding:14px;margin-bottom:10px}
+.card.cc{background:transparent;border:0;border-bottom:1px solid var(--bd);border-radius:0;padding:14px 2px;margin:0}
+h1{font-size:22px}h2{font-size:14px}.mut{font-size:12.5px}
+.chips button,.seg button,.pg button{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.pt{display:flex;align-items:center;gap:7px;padding:6px 9px;border-radius:12px;background:transparent;border:1px solid var(--bd);color:var(--tx);font-size:13px;text-align:left;font-weight:500}
+.pt.on{background:var(--ac2);border-color:transparent}.pt .pl{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc{width:18px;height:18px;border-radius:50%;border:2px solid var(--g1);display:grid;place-items:center;font-size:11px;color:#fff;flex:none}
+.pt.on .pc{background:linear-gradient(135deg,var(--g1),var(--g2));border-color:transparent}.ps{font-size:11px;color:var(--mut)}
+.hbl .row{padding:5px 0}.hbl .chk{width:22px;height:22px}.add2{margin-top:8px}
+.lgc{border-top:1px solid var(--bd);padding:8px 0}.lgc .mb{margin:2px 0 6px}
+.tl{position:relative;margin-top:10px}.th2{position:absolute;left:0;right:0;border-top:1px solid var(--bd)}.th2 span{font-size:10px;color:var(--mut);position:absolute;top:-7px;left:0;background:var(--card);padding-right:4px}
+.tb2{position:absolute;border-radius:8px;color:#fff;font-size:12px;padding:3px 6px;overflow:hidden;cursor:pointer;line-height:1.2}.tb2 span{display:block;opacity:.85;font-size:11px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#6d5ef0">
@@ -86,7 +110,6 @@ label.sm{display:inline-block;padding:5px 10px;font-size:12px;border-radius:10px
 <link rel="icon" href="icon-192.png">
 </head>
 <body>
-<div class="tb"><span id="sy"></span><span><button class="g sm" onclick="togTheme()">🎨 Theme</button> <button class="g sm" onclick="backup()">Backup</button> <label class="sm">Restore<input type="file" accept=".json" hidden onchange="restore(this.files[0])"></label></span></div>
 <div id="app"></div>
 <nav id="nav"></nav>
 <script>
@@ -121,25 +144,25 @@ function streak(h){var n=0,i=hDone(h,TODAY)?0:1;while(i<3650&&hDone(h,ago(i))){n
 /* trackers */
 function addTracker(){var n=val('nn');if(!n)return;S.trackers.push({id:nid(),n:n,e:val('ne')||'📌',u:val('nu'),m:$('nm').value,f:$('nf')?$('nf').value:''});save();draw()}
 function delTracker(id){S.trackers=S.trackers.filter(function(t){return t.id!=id});delete S.logs[id];save();draw()}
-function logVal(id,inputId){var v=num(val(inputId));if(isNaN(v))return;var L=S.logs[id]=S.logs[id]||{};var a=L[D]=L[D]||[];a.push(v);save();draw()}
+function logVal(id,inputId){var tt=S.trackers.filter(function(q){return q.id==id})[0],v=(tt&&tt.f=='time')?pdur(val(inputId)):num(val(inputId));if(isNaN(v))return;var L=S.logs[id]=S.logs[id]||{};var a=L[D]=L[D]||[];a.push(v);save();draw()}
 function undoLog(id){var a=(S.logs[id]||{})[D];if(a&&a.length){a.pop();save();draw()}}
 function dayVal(t,day){var a=(S.logs[t.id]||{})[day];if(!a||!a.length)return null;var s=a.reduce(function(x,y){return x+y},0);return t.m=='avg'?s/a.length:s}
 function fmt(v){return v===null?'–':(Math.round(v*100)/100)}
-function fmtT(t,v){if(v===null)return '–';if(t.f=='time'){var m=Math.round(v*60);return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')}if(t.f=='money')return v.toFixed(2);return String(Math.round(v*100)/100)}
+function fmtT(t,v){if(v===null)return '–';if(t.f=='time'){var m=Math.round(v*60);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}if(t.f=='money')return v.toFixed(2);return String(Math.round(v*100)/100)}
 function num(x){x=String(x).trim().replace(',','.');if(x.indexOf(':')>0){var p=x.split(':');return parseInt(p[0])+(parseInt(p[1])||0)/60}return parseFloat(x)}
 function setTF(id,v){S.trackers.forEach(function(t){if(t.id==id)t.f=v});save();draw()}
 function bars(t){var vs=[],i;for(i=6;i>=0;i--)vs.push(dayVal(t,ago(i,D)));var mx=Math.max.apply(null,vs.map(function(v){return v||0}))||1;
 return '<div class="bars">'+vs.map(function(v,k){return '<i class="'+(k==6?'t':'')+'" style="height:'+Math.max(6,(v||0)/mx*100)+'%" title="'+fmt(v)+'"></i>'}).join('')+'</div>'}
 function trackerCard(t){return '<div class="card"><div class="row" style="padding-top:0"><span style="font-size:22px">'+esc(t.e)+'</span><div class="grow"><b>'+esc(t.n)+'</b> <span class="mut">'+(t.m=='avg'?'daily average':'daily total')+(t.u?' · '+esc(t.u):'')+'</span></div><button class="x" onclick="delTracker('+t.id+')">✕</button></div>'+
 '<div class="big">'+fmtT(t,dayVal(t,D))+'</div>'+bars(t)+'<div class="mut">Last 7 days · Format <select onchange="setTF('+t.id+',this.value)"><option value="">Number</option><option value="money"'+(t.f=='money'?' selected':'')+'>Money</option><option value="time"'+(t.f=='time'?' selected':'')+'>Time (h:mm)</option></select></div>'+
-(t.q?'<div class="add">'+t.q.map(function(p){return '<button onclick="quick('+t.id+','+p.v+')">'+p.l+'</button>'}).join('')+'</div>':'')+'<div class="add"><input id="v'+t.id+'" type="text" inputmode="decimal" placeholder="'+(t.f=='time'?'1:30 or 1.5':t.f=='money'?'12.50':'Add value')+'" style="width:130px"><button onclick="logVal('+t.id+',\'v'+t.id+'\')">Log</button><button class="g" onclick="undoLog('+t.id+')">Undo last</button></div></div>'}
+(t.q?'<div class="add">'+t.q.map(function(p){return '<button onclick="quick('+t.id+','+p.v+')">'+p.l+'</button>'}).join('')+'</div>':'')+'<div class="add"><input id="v'+t.id+'" type="text" inputmode="decimal" placeholder="'+(t.f=='time'?'hh:mm':t.f=='money'?'12.50':'Add value')+'"'+(t.f=='time'?' maxlength="5" oninput="tmask(this)"':'')+' style="width:130px"><button onclick="logVal('+t.id+',\'v'+t.id+'\')">Log</button><button class="g" onclick="undoLog('+t.id+')">Undo last</button></div></div>'}
 /* day log */
 var PR=['Fajr','Dhuhr','Asr','Maghrib','Isha'];
 function dd(k){return S.days[k]||{p:{},f:null,b:false,c:[],s:[]}}
 function day(){return S.days[D]=S.days[D]||{p:{},f:null,b:false,c:[],s:[]}}
 function pick(k){D=k;draw()}
 function shift(n){var k=ago(-n,D);if(k>TODAY)return;D=k;draw()}
-function logged(k){var x=S.days[k];return !!x&&(PR.some(function(p){return x.p[p]})||x.f===true||x.b||x.t||x.am||x.pm||(x.mo&&x.mo.length)||x.pf>0||(x.sy&&x.sy.length)||x.c.length>0||x.s.length>0)}
+function logged(k){var x=S.days[k];return !!x&&(PR.some(function(p){return x.p[p]})||x.f===true||x.b||x.t||x.am||x.pm||(x.mo&&x.mo.length)||x.pf>0||x.sc!=null||(x.sy&&x.sy.length)||x.c.length>0||x.s.length>0)}
 function stk(f){var n=0,i=f(TODAY)?0:1;while(f(ago(i))){n++;i++}return n}
 function togP(i){var x=day(),p=PR[i];x.p[p]=!x.p[p];save();draw()}
 function setF(v){var x=day();x.f=x.f===v?null:v;save();draw()}
@@ -150,7 +173,7 @@ function addC(){var t=val('ct');if(!t)return;if(S.care.indexOf(t)<0)S.care.push(
 function mins(s,e){var a=s.split(':'),b=e.split(':'),m=(parseInt(b[0])*60+parseInt(b[1]))-(parseInt(a[0])*60+parseInt(a[1]));return m<0?m+1440:m}
 function hm(m){return Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m'}
 function sTot(x){return x.s.reduce(function(a,y){return a+mins(y.s,y.e)},0)}
-function addS(){var s=val('ss'),e=val('se'),j=val('sj');if(!s||!e)return;day().s.push({s:s,e:e,j:j||'Study'});if(j&&S.subj.indexOf(j)<0)S.subj.push(j);save();draw()}
+function addS(){var s=tnorm(val('ss')),e=tnorm(val('se')),j=val('sj');if(!s||!e)return;day().s.push({s:s,e:e,j:j||'Study'});if(j&&S.subj.indexOf(j)<0)S.subj.push(j);save();draw()}
 function delS(i){day().s.splice(i,1);save();draw()}
 function strip(){var o='<div class="dn"><button class="g" onclick="shift(-1)">‹</button><input type="date" max="'+TODAY+'" value="'+D+'" onchange="if(this.value)pick(this.value)"><button class="g" onclick="shift(1)">›</button><button class="g" onclick="pick(TODAY)">Today</button></div><div class="strip">';
 for(var i=13;i>=0;i--){var k=ago(i),d=new Date(k+'T12:00:00');o+='<button class="'+(k==D?'on ':'')+(logged(k)?'dot':'')+'" data-k="'+k+'" onclick="pick(this.dataset.k)">'+d.toLocaleDateString(undefined,{weekday:'short'})+'<b>'+d.getDate()+'</b></button>'}
@@ -160,23 +183,29 @@ B.pr='<div class="card"><h2>🕌 Prayers <span class="pill">'+pn+'/5</span>'+(ps
 B.fa='<div class="card"><h2>🌙 Fasting</h2><div class="seg"><button class="'+(X.f===true?'on':'')+'" onclick="setF(true)">Fasted</button><button class="'+(X.f===false?'on':'')+'" onclick="setF(false)">Not fasting</button></div></div>';
 B.bed='<div class="card"><div class="row" style="padding:0"><div class="grow"><h2 style="margin:0">🛏️ Made my bed'+(bs?' <span class="pill">🔥 '+bs+'</span>':'')+'</h2></div><button class="chk '+(X.b?'on':'')+'" onclick="togB()">'+(X.b?'✓':'')+'</button></div></div>';
 B.care='<div class="card"><h2>🧴 Body care <button class="g" style="float:right;padding:4px 10px;font-size:12px" onclick="togEdit()">'+(editC?'Done':'Edit steps')+'</button></h2>'+(editC?S.care.map(function(n,i){return '<div class="row"><input type="text" value="'+esc(n)+'" onchange="renC('+i+',this.value)"><button class="x" onclick="delC('+i+')">✕</button></div>'}).join(''):'')+'<div class="chips">'+(editC?[]:it).map(function(n,i){return '<button class="'+(X.c.indexOf(n)>=0?'on':'')+'" onclick="togC('+i+')">'+esc(n)+'</button>'}).join('')+'</div><div class="add"><input id="ct" type="text" placeholder="Add a step (e.g. Hair mask)"><button onclick="addC()">Add</button></div></div>';
-B.study='<div class="card"><h2>📚 Study <span class="pill">'+hm(sTot(X))+'</span></h2>'+X.s.map(function(y,i){return '<div class="row"><div class="grow"><b>'+esc(y.j)+'</b> <span class="mut">'+y.s+' – '+y.e+'</span></div><span class="pill">'+hm(mins(y.s,y.e))+'</span><button class="x" onclick="delS('+i+')">✕</button></div>'}).join('')+'<div class="add"><input id="sj" type="text" list="sl" placeholder="Subject" style="flex:1 1 100%"><datalist id="sl">'+S.subj.map(function(s){return '<option value="'+esc(s)+'">'}).join('')+'</datalist><label class="mut">Start <input id="ss" type="time"></label><label class="mut">End <input id="se" type="time"></label><button onclick="addS()">Add</button></div></div>';
+B.study='<div class="card"><h2>📚 Study <span class="pill">'+hm(sTot(X))+'</span></h2>'+X.s.map(function(y,i){return '<div class="row"><div class="grow"><b>'+esc(y.j)+'</b> <span class="mut">'+y.s+' – '+y.e+'</span></div><span class="pill">'+hm(mins(y.s,y.e))+'</span><button class="x" onclick="delS('+i+')">✕</button></div>'}).join('')+'<div class="add"><input id="sj" type="text" list="sl" placeholder="Subject" style="flex:1 1 100%"><datalist id="sl">'+S.subj.map(function(s){return '<option value="'+esc(s)+'">'}).join('')+'</datalist><label class="mut">Start <input id="ss" type="text" inputmode="numeric" maxlength="5" placeholder="hh:mm" oninput="tmask(this)" style="width:78px;text-align:center"></label><label class="mut">End <input id="se" type="text" inputmode="numeric" maxlength="5" placeholder="hh:mm" oninput="tmask(this)" style="width:78px;text-align:center"></label><button onclick="addS()">Add</button></div></div>';
 return o}
 /* collapse */
-var ad=null,tx=null,gf='all',GR={mus:'faith',mood:'mind',cyc:'body',bed:'body',care:'body',study:'work',habits:'work',tasks:'work',nums:'body'},TT={mus:'🕌 Muslim',mood:'🙂 Mood',cyc:'🌸 Cycle',bed:'🛏️ Made my bed',care:'🧴 Body care',study:'📚 Study',habits:'🔥 Habits',tasks:'✅ Tasks',nums:'📈 Trackers'},PL={mood:'Add your own mood',care:'Add a step',study:'Add a session',habits:'Add a habit',tasks:'Add a task'};
-function tg(k){S.open=S.open||{};S.open[k]=!S.open[k];save();draw()}
+var ad=null,tx=null,gf='all',GR={lgoals:'work',screen:'body',todo:'work',goals:'work',sched:'work',wk:'body',mus:'faith',mood:'mind',cyc:'body',bed:'body',care:'body',study:'work',habits:'work',tasks:'work',nums:'body'},TT={lgoals:'🧭 Goals & actions',screen:'📱 Screen time',todo:'📝 Left to do',goals:'🎯 Weekly goals',sched:'📅 Schedule',wk:'🏋️ Workout',mus:'🕌 Muslim',mood:'🙂 Mood',cyc:'🌸 Cycle',bed:'🛏️ Made my bed',care:'🧴 Body care',study:'📚 Study',habits:'🔥 Habits',tasks:'✅ Tasks',nums:'📈 Trackers'},PL={lgoals:'Add a goal',wk:'Add a workout',goals:'Add a goal',mood:'Add your own mood',care:'Add a step',study:'Add a session',habits:'Add a habit',tasks:'Add a task'};
+function tg(k){S.open=S.open||{};var was=S.open[k];Object.keys(S.open).forEach(function(x){if(TB[x]==TB[k])delete S.open[x]});if(!was)S.open[k]=true;save();draw()}
 function tgAll(){var any=S.order.some(function(k){return !(S.open||{})[k]});S.open={};if(any)S.order.forEach(function(k){S.open[k]=true});save();draw()}
 function setAd(k){ad=(k&&ad!=k)?k:null;draw()}
 function setGf(g){gf=g;draw()}
 function togTx(id){tx=tx==id?null:id;draw()}
 function sm(k){var X=dd(D),mo=X.mo||[],sy=(X.sy||[]).length;
+if(k=='todo'){var n0=leftItems().length;return n0?n0+' left':'all done 🎉'}
+if(k=='goals'){var ks0=wkeys(D),g0=GL().filter(function(g){var m=mget(g.m);return m&&gval(g,ks0)>=g.t}).length;return GL().length?g0+'/'+GL().length+' reached':'no goals yet'}
+if(k=='sched'){var L0=evOn(D);return L0.length?L0.length+' · first at '+L0[0].s:'free day'}
+if(k=='lgoals'){var qa=LG().filter(function(g){return g.k=='q'&&g.pd==qkey(new Date())}),ma=LG().filter(function(g){return g.k=='m'&&g.pd==TODAY.slice(0,7)});var av=function(a){return a.length?Math.round(a.reduce(function(t,g){return t+lgPct(g)},0)/a.length)+'%':'–'};return 'Quarter '+qa.length+' ('+av(qa)+') · Month '+ma.length+' ('+av(ma)+')'}
+if(k=='screen')return X.sc==null?'not logged':fmtT({f:'time'},X.sc)+(scOk(D)?' ✓':' ✗');
+if(k=='wk'){var W0=X.w||[];return W0.length?W0.map(function(w){return w.t}).join(', ')+(W0.some(function(w){return w.m})?' · '+W0.reduce(function(a,w){return a+(w.m||0)},0)+' min':''):'rest day'}
 if(k=='mus'){var pn=PR.filter(function(p){return X.p[p]}).length,a=(X.am?1:0)+(X.pm?1:0);return pn+'/5 prayers'+(X.t?' · tahajjud':'')+(X.f===true?' · fasted':'')+(a?' · athkar '+a+'/2':'')}
 if(k=='mood')return mo.length?mo.join(', '):'not set';
 if(k=='cyc')return X.pf>0?FLOW[X.pf-1]+(sy?' · '+sy+' symptoms':''):(sy?sy+' symptoms':'nothing logged');
 if(k=='bed')return X.b?'done ✓':'not yet';
 if(k=='care')return X.c.length+'/'+S.care.length+' steps';
 if(k=='study')return sTot(X)?hm(sTot(X)):'none yet';
-if(k=='habits')return S.habits.filter(function(h){return hDone(h,D)}).length+'/'+S.habits.length;
+if(k=='habits')return hCnt(D)+'/'+hTot();
 if(k=='tasks')return S.tasks.filter(function(x){return !x.done}).length+' open';
 return S.trackers.map(function(t){var v=dayVal(t,D);return v===null?'':t.e+' '+fmtT(t,v)}).filter(Boolean).join(' · ')||'nothing logged'}
 function wrapB(k){if(!(S.open||{})[k])return '<div class="card cc" data-k="'+k+'" onclick="tg(this.dataset.k)"><span class="cl">▸ '+TT[k]+'</span><span class="mut cs">'+esc(sm(k))+'</span></div>';
@@ -217,11 +246,13 @@ return '<div class="card"><h2>🕌 Muslim</h2><div class="sl">Prayers <span clas
 function quick(id,v){var L=S.logs[id]=S.logs[id]||{};(L[D]=L[D]||[]).push(v);save();draw()}
 function clrT(){S.tasks=S.tasks.filter(function(x){return!x.done});save();draw()}
 function trackBlock(){return S.trackers.map(trackerCard).join('')+'<div class="card"><h2>New tracker</h2><div class="add" style="margin:0"><input id="ne" type="text" placeholder="😀" style="width:60px;flex:none"><input id="nn" type="text" placeholder="Name (e.g. Steps)"><input id="nu" type="text" placeholder="Unit" style="width:90px;flex:none"><select id="nm"><option value="sum">Daily total</option><option value="avg">Daily average</option></select><select id="nf"><option value="">Number</option><option value="money">Money (2 decimals)</option><option value="time">Time (h:mm)</option></select><button onclick="addTracker()">Create</button></div></div>'}
-var B={},reo=false,NM={mus:'Muslim',mood:'Mood',cyc:'Cycle',pr:'Prayers',fa:'Fasting',bed:'Made my bed',care:'Body care',study:'Study',habits:'Habits',tasks:'Next tasks',nums:'Trackers'};
+var B={},reo=false,NM={lgoals:'Goals & actions',screen:'Screen time',todo:'Left to do',goals:'Weekly goals',sched:'Schedule',wk:'Workout',mus:'Muslim',mood:'Mood',cyc:'Cycle',pr:'Prayers',fa:'Fasting',bed:'Made my bed',care:'Body care',study:'Study',habits:'Habits',tasks:'Next tasks',nums:'Trackers'};
 function togReo(){reo=!reo;draw()}
-function mv(i,d){var j=i+d,a=S.order;if(j<0||j>=a.length)return;var t=a[i];a[i]=a[j];a[j]=t;save();draw()}
-function blocks(){B.nums=trackBlock2();B.mus=musBlock();B.mood=moodBlock();B.cyc=cycBlock();if(reo)return '<div class="card"><h2>Reorder blocks</h2>'+S.order.map(function(k,i){return '<div class="row"><div class="grow">'+NM[k]+'</div><button class="g" '+(i?'':'disabled')+' onclick="mv('+i+',-1)">↑</button><button class="g" '+(i==S.order.length-1?'disabled':'')+' onclick="mv('+i+',1)">↓</button></div>'}).join('')+'<div class="add"><button onclick="togReo()">Done</button></div></div>';
-return '<div class="fr"><div class="fl">'+[['all','All'],['faith','Faith'],['body','Body'],['mind','Mind'],['work','Work']].map(function(g){return '<button class="'+(gf==g[0]?'on':'')+'" data-g="'+g[0]+'" onclick="setGf(this.dataset.g)">'+g[1]+'</button>'}).join('')+'</div><button class="g sm" title="Expand or collapse all" onclick="tgAll()">⇕</button><button class="g sm" title="Reorder blocks" onclick="togReo()">⇅</button></div>'+S.order.filter(function(k){return gf=='all'||GR[k]==gf}).map(wrapB).join('')}
+function mv(k,d){var ks=S.order.filter(function(x){return TB[x]==TB[k]}),i=ks.indexOf(k),j=i+d;if(j<0||j>=ks.length)return;var p=S.order.indexOf(k),q=S.order.indexOf(ks[j]),t=S.order[p];S.order[p]=S.order[q];S.order[q]=t;save();draw()}
+function blocks(t){ensureOrder();B.nums=trackBlock2();B.mus=musBlock();B.mood=moodBlock();B.cyc=cycBlock();B.todo=todoBlock();B.goals=goalsBlock();B.sched=schedBlock();B.wk=wkBlock();B.habits=habitsBlock();B.lgoals=lgBlock();B.screen=screenBlock();
+var ks=S.order.filter(function(k){return TB[k]==t});
+if(reo)return '<div class="card"><h2>Reorder blocks</h2>'+ks.map(function(k,i){return '<div class="row"><div class="grow">'+NM[k]+'</div><button class="g sm" data-k="'+k+'" onclick="hideB(this.dataset.k)">'+(S.hid&&S.hid[k]?'Show':'Hide')+'</button><button class="g sm" '+(i?'':'disabled')+' data-k="'+k+'" onclick="mv(this.dataset.k,-1)">↑</button><button class="g sm" '+(i==ks.length-1?'disabled':'')+' data-k="'+k+'" onclick="mv(this.dataset.k,1)">↓</button></div>'}).join('')+'<div class="add"><button onclick="togReo()">Done</button></div></div>';
+return ks.filter(function(k){return !(S.hid&&S.hid[k])}).map(wrapB).join('')}
 /* edit care + summary */
 var editC=false,sp='month',so=0;
 function togEdit(){editC=!editC;draw()}
@@ -240,7 +271,7 @@ function sumView(){var R=rng(),ks=R.ks,n=ks.length,o='',P=0,full=0,pp=[0,0,0,0,0
 ks.forEach(function(k){var x=dd(k),c=0;PR.forEach(function(p,i){if(x.p[p]){pp[i]++;c++}});P+=c;if(c==5)full++;if(x.f===true)fd++;if(x.f===false)nf++;if(x.b)bd++;if(x.t)tj++;if(x.am)am++;if(x.pm)pm++;(x.mo||[]).forEach(function(m){mc[m]=(mc[m]||0)+1});if(x.pf>=2)pdd++;(x.sy||[]).forEach(function(s){sc[s]=(sc[s]||0)+1});x.c.forEach(function(s){cc[s]=(cc[s]||0)+1});var m=sTot(x);if(m>0){st+=m;sd++}x.s.forEach(function(y){sb[y.j]=(sb[y.j]||0)+mins(y.s,y.e)})});
 o+='<div class="seg" style="margin-bottom:10px">'+[['week','Week'],['month','Month'],['year','Year']].map(function(p){return '<button class="'+(sp==p[0]?'on':'')+'" data-p="'+p[0]+'" onclick="setSp(this.dataset.p)">'+p[1]+'</button>'}).join('')+'</div>';
 o+='<div class="dn"><button class="g" onclick="moveSp(1)">‹</button><div class="grow" style="text-align:center;font-weight:700">'+R.lab+'</div><button class="g" onclick="moveSp(-1)">›</button></div>';
-o+='<div class="card"><div class="kp"><div><b>'+Math.round(P/(5*n)*100)+'%</b><span>prayers done</span></div><div><b>'+full+'/'+n+'</b><span>days with all 5</span></div><div><b>'+hm(st)+'</b><span>study time</span></div><div><b>'+bd+'/'+n+'</b><span>beds made</span></div></div></div>';
+o+=scoreKpi(ks)+rateCard();o+='<div class="card"><div class="kp"><div><b>'+Math.round(P/(5*n)*100)+'%</b><span>prayers done</span></div><div><b>'+full+'/'+n+'</b><span>days with all 5</span></div><div><b>'+hm(st)+'</b><span>study time</span></div><div><b>'+bd+'/'+n+'</b><span>beds made</span></div></div></div>';
 o+='<div class="card"><h2>🕌 Prayers</h2>'+PR.map(function(p,i){return mbar(pp[i],n,p)}).join('')+mbar(tj,n,'Tahajjud')+'</div>';
 o+='<div class="card"><h2>🌙 Fasting</h2><div class="kp"><div><b>'+fd+'</b><span>days fasted</span></div></div></div>';
 o+='<div class="card"><h2>📿 Athkar</h2>'+mbar(am,n,'Morning')+mbar(pm,n,'Evening')+'</div>';
@@ -251,9 +282,9 @@ o+='<div class="card"><h2>🧴 Body care</h2>'+(cs.map(function(s){return mbar(c
 var bk=[];if(sp=='year'){for(var m=0;m<12;m++)bk.push(0);ks.forEach(function(k){bk[parseInt(k.slice(5,7))-1]+=sTot(dd(k))})}else ks.forEach(function(k){bk.push(sTot(dd(k)))});
 var mx=Math.max.apply(null,bk)||1,ss=Object.keys(sb).sort(function(a,b){return sb[b]-sb[a]});
 o+='<div class="card"><h2>📚 Study</h2><div class="mut">'+sd+' days studied'+(sd?' · avg '+hm(Math.round(st/sd))+' per study day':'')+'</div><div class="bars tall">'+bk.map(function(v){return '<i style="height:'+Math.max(4,v/mx*100)+'%" title="'+hm(v)+'"></i>'}).join('')+'</div><div class="mut" style="display:flex;justify-content:space-between"><span>'+(sp=='year'?'Jan':ks[0].slice(5))+'</span><span>'+(sp=='year'?'Dec':ks[n-1].slice(5))+'</span></div>'+ss.map(function(j){return mbar(sb[j],st,esc(j),hm(sb[j]))}).join('')+'</div>';
-o+='<div class="card"><h2>🔥 Habits</h2>'+(S.habits.map(function(h){return mbar(ks.filter(function(k){return hDone(h,k)}).length,n,esc(h.n))}).join('')||'<div class="mut">No habits yet.</div>')+'</div>';
+o+=wkSum(ks);o+=scSum(ks);o+='<div class="card"><h2>🔥 Habits</h2>'+PN().map(function(p){return mbar(ks.filter(function(k){return pinDone(p,k)}).length,n,esc(pinLabel(p)))}).join('')+(S.habits.map(function(h){return mbar(ks.filter(function(k){return hDone(h,k)}).length,n,esc(h.n))}).join('')||'<div class="mut">No habits yet.</div>')+'</div>';
 o+='<div class="card"><h2>📈 Trackers</h2>'+(S.trackers.map(function(t){var v=ks.map(function(k){return dayVal(t,k)}).filter(function(x){return x!==null}),tot=v.reduce(function(a,b){return a+b},0),avg=v.length?tot/v.length:null;return '<div class="row"><span>'+esc(t.e)+'</span><div class="grow">'+esc(t.n)+'</div><b>'+(t.m=='avg'?fmtT(t,avg):fmtT(t,v.length?tot:null))+'</b><span class="mut">'+esc(t.u)+(t.m=='avg'?' avg':' total')+(t.m=='sum'&&v.length?' · '+fmtT(t,avg)+'/day':'')+' · '+v.length+'d</span></div>'}).join('')||'<div class="mut">No trackers yet.</div>')+'</div>';
-return o}
+o+=heatCard()+insCard();return o}
 /* notes */
 function addNote(){var t=val('nt');if(!t)return;S.notes.unshift({id:nid(),d:TODAY,t:t});save();draw()}
 function delNote(id){var n=S.notes.filter(function(x){return x.id==id})[0];if(n)(n.im||[]).forEach(idel);S.notes=S.notes.filter(function(x){return x.id!=id});vp=null;save();draw()}
@@ -262,15 +293,15 @@ function taskRow(x){return '<div class="row"><button class="chk '+(x.done?'on':'
 function habitRow(h,del){var a=auto(h,D),on=hDone(h,D),s=streak(h);return '<div class="row"><button class="chk '+(on?'on':'')+'" onclick="togHabit('+h.id+')"'+(a?' disabled':'')+'>'+(on?'✓':'')+'</button><div class="grow">'+esc(h.n)+(h.r?' <span class="pill">auto</span>':'')+(s?' <span class="pill">🔥 '+s+'</span>':'')+'</div>'+(del?'<button class="x" onclick="delHabit('+h.id+')">✕</button>':'')+'</div>'}
 
 function draw(){
-var h='',open=S.tasks.filter(function(x){return!x.done}),dn=S.habits.filter(function(x){return hDone(x,D)}).length;
-if(tab=='today'){
+var h='',open=S.tasks.filter(function(x){return!x.done}),dn=hCnt(D);
+if(tab=='today'||tab=='body'||tab=='plan'){
 var dt=new Date(D+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
-var hr=new Date().getHours(),gr=D!=TODAY?'Editing a past day':hr<12?'Good morning':hr<18?'Good afternoon':'Good evening',X=dd(D),pn=PR.filter(function(p){return X.p[p]}).length,pc=Math.round((pn+(X.b?1:0)+dn)/(6+S.habits.length)*100);h+=strip();
-h+='<div class="hero"><div class="hl">'+gr+' ✨</div><div class="hd">'+dt+'</div><div class="pb"><i style="width:'+pc+'%"></i></div><div class="hs"><span>'+pn+'/5 prayers</span><span>'+hm(sTot(X))+' study</span><span>'+dn+'/'+S.habits.length+' habits</span></div></div>';dayView();
+var hr=new Date().getHours(),gr=D!=TODAY?'Editing a past day':hr<12?'Good morning':hr<18?'Good afternoon':'Good evening',X=dd(D),pn=PR.filter(function(p){return X.p[p]}).length,pc=Math.round(dayScore(D)*100);
+h+=dayHead(pc,pn,dn,X)+(thOpen?setPanel():'');dayView();
 B.habits='<div class="card"><h2>Habits</h2>'+(S.habits.map(function(x){return habitRow(x,true)}).join('')||'<div class="mut">No habits yet.</div>')+'<div class="add"><input id="ht" type="text" placeholder="New habit"><select id="hr">'+hrOpts()+'</select><input id="hv" type="text" inputmode="decimal" placeholder="Target (if needed)" style="width:140px"><button onclick="addHabit()">Add</button></div></div>';
 B.tasks='<div class="card"><h2>Tasks</h2>'+(S.tasks.slice().sort(function(a,b){return a.done-b.done||((a.due||'9')<(b.due||'9')?-1:1)}).map(taskRow).join('')||'<div class="mut">No tasks yet.</div>')+'<div class="add"><input id="tt" type="text" placeholder="New task"><input id="td" type="date"><button onclick="addTask()">Add</button>'+(S.tasks.some(function(x){return x.done})?'<button class="g" onclick="clrT()">Clear done</button>':'')+'</div></div>';
 B.nums='<div class="card"><h2>Today’s numbers</h2>'+(S.trackers.map(function(t){return '<div class="row"><span>'+esc(t.e)+'</span><div class="grow">'+esc(t.n)+'</div><b>'+fmt(dayVal(t,D))+'</b><span class="mut">'+esc(t.u)+'</span></div>'}).join('')||'<div class="mut">No trackers yet.</div>')+'</div>';
-h+=blocks();}
+h+=blocks(tab);}
 if(tab=='tasks'){
 h+='<h1>Tasks</h1><div class="sub">Things to get done</div><div class="card"><div class="add" style="margin:0 0 8px"><input id="tt" type="text" placeholder="New task"><input id="td" type="date"><button onclick="addTask()">Add</button></div>'+
 (S.tasks.slice().sort(function(a,b){return a.done-b.done||(a.due||'9')<(b.due||'9')?-1:1}).map(taskRow).join('')||'<div class="mut">No tasks yet.</div>')+'</div>';
@@ -284,9 +315,10 @@ h+='<h1>Track anything</h1><div class="sub">Logging for '+(D==TODAY?'today':D)+'
 }
 if(tab=='sum'){h+='<h1>Summary</h1><div class="sub">Your progress over time</div>'+sumView()}
 if(tab=='notes'){h+=pinView()}
-if(thOpen)h=themePanel()+h;var scr=window.scrollY,s0=document.querySelector('.strip'),sl=s0?s0.scrollLeft:-1;$('app').innerHTML=h;var s1=document.querySelector('.strip');if(s1)s1.scrollLeft=sl<0?s1.scrollWidth:sl;
-var T=[['today','🏠','Today'],['notes','📝','Notes'],['sum','📊','Summary']];
-$('nav').innerHTML=T.map(function(t){return '<button class="'+(tab==t[0]?'on':'')+'" onclick="go(\''+t[0]+'\')"><b>'+t[1]+'</b>'+t[2]+'</button>'}).join('');
+if(tab=='sched'){h+=schedView()}
+if(tab=='notes'||tab=='sum'||tab=='sched')h='<div class="tb">'+(tab=='sched'?'<button class="g sm" data-t="plan" onclick="go(this.dataset.t)">← Plan</button>':'<span></span>')+gearBtn()+'</div>'+(thOpen?setPanel():'')+h;var scr=window.scrollY,s0=document.querySelector('.strip'),sl=s0?s0.scrollLeft:-1;$('app').innerHTML=h;var s1=document.querySelector('.strip');if(s1)s1.scrollLeft=sl<0?s1.scrollWidth:sl;
+var T=[['today','🏠','Today'],['body','🌿','Body'],['plan','📅','Plan'],['notes','📓','Journal'],['sum','📊','Summary']];
+$('nav').innerHTML=T.map(function(t){return '<button class="'+((tab==t[0]||(tab=='sched'&&t[0]=='plan'))?'on':'')+'" onclick="go(\''+t[0]+'\')"><b>'+t[1]+'</b>'+t[2]+'</button>'}).join('');
 window.scrollTo(0,scr);hydrate();
 }
 /* theme, auto habits, pins */
@@ -297,12 +329,12 @@ function setTh(k,v){S.theme=S.theme||{};S.theme[k]=v;save();applyTheme();draw()}
 function setPal(i){S.theme=S.theme||{};S.theme.a=PAL[i][1];S.theme.b=PAL[i][2];save();applyTheme();draw()}
 function hsl(h,s,l){s/=100;l/=100;var a=s*Math.min(l,1-l),f=function(n){var k=(n+h/30)%12,c=l-a*Math.max(-1,Math.min(k-3,Math.min(9-k,1)));return Math.round(255*c).toString(16).padStart(2,'0')};return '#'+f(0)+f(8)+f(4)}
 function randTheme(){var h=Math.floor(Math.random()*360);S.theme=S.theme||{};S.theme.a=hsl(h,68,52);S.theme.b=hsl((h+40+Math.floor(Math.random()*80))%360,72,58);save();applyTheme();draw()}
-function themePanel(){var t=S.theme||{};return '<div class="card"><h2>🎨 Theme</h2><div class="sw">'+PAL.map(function(p,i){return '<button title="'+p[0]+'" style="background:linear-gradient(135deg,'+p[1]+','+p[2]+')" onclick="setPal('+i+')"></button>'}).join('')+'</div><div class="cp"><label class="mut">Color 1 <input type="color" value="'+(t.a||'#6d5ef0')+'" data-k="a" onchange="setTh(this.dataset.k,this.value)"></label><label class="mut">Color 2 <input type="color" value="'+(t.b||'#c46bd8')+'" data-k="b" onchange="setTh(this.dataset.k,this.value)"></label><button class="g sm" onclick="randTheme()">🎲 Surprise me</button></div><div class="sl">Mode</div><div class="seg">'+[['auto','Auto'],['light','Light'],['dark','Dark']].map(function(m){return '<button class="'+((t.m||'auto')==m[0]?'on':'')+'" data-k="m" data-v="'+m[0]+'" onclick="setTh(this.dataset.k,this.dataset.v)">'+m[1]+'</button>'}).join('')+'</div></div>'}
-var HR=[['','I tick it myself'],['p5','Auto: all 5 prayers'],['tj','Auto: Tahajjud'],['am','Auto: morning athkar'],['pm','Auto: evening athkar'],['fa','Auto: fasted'],['bed','Auto: made my bed'],['care','Auto: all body care steps'],['mood','Auto: logged a mood'],['study','Auto: studied at least (minutes)']];
+function themePanel(){var t=S.theme||{};return '<div class="card"><h2>🎨 Theme</h2><div class="sw">'+PAL.map(function(p,i){return '<button title="'+p[0]+'" style="background:linear-gradient(135deg,'+p[1]+','+p[2]+')" onclick="setPal('+i+')"></button>'}).join('')+'</div><div class="cp"><label class="mut">Color 1 <input type="color" value="'+(t.a||'#6d5ef0')+'" data-k="a" onchange="setTh(this.dataset.k,this.value)"></label><label class="mut">Color 2 <input type="color" value="'+(t.b||'#c46bd8')+'" data-k="b" onchange="setTh(this.dataset.k,this.value)"></label><button class="g sm" onclick="randTheme()">🎲 Surprise me</button></div><div class="sl">Hijri date adjustment (days)</div><div class="seg">'+[-1,0,1].map(function(v){return '<button class="'+((S.hj||0)==v?'on':'')+'" data-v="'+v+'" onclick="setHj(this.dataset.v)">'+(v>0?'+':'')+v+'</button>'}).join('')+'</div><div class="sl">Mode</div><div class="seg">'+[['auto','Auto'],['light','Light'],['dark','Dark']].map(function(m){return '<button class="'+((t.m||'auto')==m[0]?'on':'')+'" data-k="m" data-v="'+m[0]+'" onclick="setTh(this.dataset.k,this.dataset.v)">'+m[1]+'</button>'}).join('')+'</div></div>'}
+var HR=[['','I tick it myself'],['p5','Auto: all 5 prayers'],['tj','Auto: Tahajjud'],['am','Auto: morning athkar'],['pm','Auto: evening athkar'],['fa','Auto: fasted'],['bed','Auto: made my bed'],['care','Auto: all body care steps'],['mood','Auto: logged a mood'],['study','Auto: studied at least (minutes)'],['wk','Auto: worked out']];
 function hrOpts(){return HR.concat(S.trackers.map(function(t){return ['t:'+t.id,'Auto: '+t.e+' '+t.n+' reaches target']})).map(function(o){return '<option value="'+o[0]+'">'+esc(o[1])+'</option>'}).join('')}
 function auto(h,k){var r=h.r;if(!r)return false;var x=dd(k);
 if(r=='p5')return PR.every(function(p){return x.p[p]});if(r=='tj')return !!x.t;if(r=='am')return !!x.am;if(r=='pm')return !!x.pm;if(r=='fa')return x.f===true;if(r=='bed')return !!x.b;
-if(r=='care')return S.care.length>0&&S.care.every(function(n){return x.c.indexOf(n)>=0});if(r=='mood')return !!(x.mo&&x.mo.length);
+if(r=='care')return S.care.length>0&&S.care.every(function(n){return x.c.indexOf(n)>=0});if(r=='mood')return !!(x.mo&&x.mo.length);if(r=='wk')return (x.w||[]).length>0;
 if(r=='study')return sTot(x)>=(h.v||60);
 if(r.indexOf('t:')==0){var t=S.trackers.filter(function(q){return q.id==r.slice(2)})[0];if(!t)return false;var v=dayVal(t,k);return v!==null&&v>=(h.v||1)}return false}
 function hDone(h,k){return h.d.indexOf(k)>=0||auto(h,k)}
@@ -313,7 +345,7 @@ async function iget(id){if(IC[id])return IC[id];var u=null;try{var d=await idb()
 if(!u&&DB&&ready){try{var sn=await DB.doc('data/users/'+UID+'/lists/img/'+id).get();if(sn.exists){u=sn.data().u;iput(id,u,true)}}catch(e){}}
 if(u)IC[id]=u;return u}
 async function idel(id){delete IC[id];try{var d=await idb();d.transaction('i','readwrite').objectStore('i').delete(id)}catch(e){}if(DB&&ready){try{await DB.doc('data/users/'+UID+'/lists/img/'+id).delete()}catch(e){}}}
-function hydrate(){document.querySelectorAll('img[data-iid]').forEach(function(el){iget(el.dataset.iid).then(function(u){if(u)el.src=u})})}
+function hydrate(){hpScroll();document.querySelectorAll('img[data-iid]').forEach(function(el){iget(el.dataset.iid).then(function(u){if(u)el.src=u})})}
 async function bundle(){var I={};for(var i=0;i<S.notes.length;i++){var im=S.notes[i].im||[];for(var j=0;j<im.length;j++){var u=await iget(im[j]);if(u)I[im[j]]=u}}var o=JSON.parse(JSON.stringify(S));o._img=I;return JSON.stringify(o)}
 function shrink(f){return new Promise(function(res){var im=new Image(),u=URL.createObjectURL(f);im.onload=function(){var s=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);var q=.8,o=c.toDataURL('image/jpeg',q);while(o.length>170000&&q>.35){q-=.1;o=c.toDataURL('image/jpeg',q)}URL.revokeObjectURL(u);res(o)};im.onerror=function(){res(null)};im.src=u})}
 function addImgs(fl){var a=Array.prototype.slice.call(fl),t=$('nt');if(t)ptxt=t.value;Promise.all(a.map(function(f){return shrink(f).then(function(u){if(u)pimg.push({id:'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),u:u})})})).then(draw)}
@@ -327,13 +359,194 @@ function pinView(){var o='<h1>Journal</h1><div class="sub">Photos, thoughts and 
 o+='<div class="card"><textarea id="nt" rows="3" placeholder="Write something…" oninput="ptxt=this.value">'+esc(ptxt)+'</textarea>'+(pimg.length?'<div class="prev">'+pimg.map(function(p,i){return '<span style="position:relative"><img src="'+p.u+'" alt=""><button class="x" style="position:absolute;top:-6px;right:-6px;background:var(--card);border-radius:50%;padding:0 6px" onclick="rmPend('+i+')">✕</button></span>'}).join('')+'</div>':'')+'<div class="add"><label class="sm">📷 Add photos<input type="file" accept="image/*" multiple hidden onchange="addImgs(this.files)"></label><button onclick="addPin()">Pin it</button></div></div>';
 o+='<div class="mas">'+S.notes.map(function(n){var im=n.im||[];return '<div class="pin'+(im.length?'':' tx')+'" style="--pc:hsl('+((n.id*47)%360)+',70%,55%)" data-id="'+n.id+'" onclick="openPin(this.dataset.id)">'+(im.length?'<img data-iid="'+im[0]+'" alt="">'+(im.length>1?'<span class="bd">+'+(im.length-1)+'</span>':''):'')+(n.t?'<div class="pt">'+esc(n.t)+'</div>':'')+'<div class="pd">'+n.d+'</div></div>'}).join('')+'</div>';
 if(vp!==null){var n=S.notes.filter(function(x){return x.id==vp})[0];if(n)o+=overlay(n)}return o}
+/* planner features */
+var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],DAYN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],SCOL=['#6d5ef0','#0ea5e9','#16a34a','#f97316','#ec4899','#eab308','#14b8a6','#ef4444'],WT=[['Strength','🏋️'],['Cardio','🏃'],['Yoga / Pilates','🧘'],['Walk','🚶'],['Stretching','🤸'],['Swim','🏊'],['Other','💪']];
+var schD=(new Date().getDay()+6)%7,schF={n:'',s:'',e:'',p:'',c:0,d:[],one:false,dt:'',fr:'',to:'',nt:''},schE=null,schDate=TODAY,hpM='p5',hpY=0;
+function GL(){return S.goals||(S.goals=[])}
+function SC(){return S.sch||(S.sch=[])}
+function ensureOrder(){S.habits.forEach(function(h){if(h.r){delete h.r;delete h.v}});S.order=S.order||[];['todo','goals','sched'].forEach(function(id,i){if(S.order.indexOf(id)<0)S.order.splice(i,0,id)});if(S.order.indexOf('wk')<0){S.order.push('wk');S.hid=S.hid||{};S.hid.wk=true}if(S.order.indexOf('lgoals')<0)S.order.splice(Math.max(0,S.order.indexOf('goals'))+1,0,'lgoals');if(S.order.indexOf('screen')<0)S.order.push('screen')}
+function hideB(k){S.hid=S.hid||{};S.hid[k]=!S.hid[k];save();draw()}
+function opn(k){S.open=S.open||{};Object.keys(S.open).forEach(function(x){if(TB[x]==TB[k])delete S.open[x]});S.open[k]=true;if(TB[k])tab=TB[k];save();draw()}
+function hij(k){try{var d=new Date(k+'T12:00:00');d.setDate(d.getDate()+(S.hj||0));return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){return ''}}
+function setHj(v){S.hj=parseInt(v);save();draw()}
+function wdi(k){return (new Date(k+'T12:00:00').getDay()+6)%7}
+function wkeys(b){var o=wdi(b),r=[],i;for(i=0;i<7;i++)r.push(ago(o-i,b));return r}
+function MD(){var a=[{id:'pr',l:'Prayers',f:function(k){var x=dd(k);return PR.filter(function(p){return x.p[p]}).length}},
+{id:'p5',l:'Days with all 5 prayers',f:function(k){return PR.every(function(p){return dd(k).p[p]})?1:0}},
+{id:'tj',l:'Tahajjud nights',f:function(k){return dd(k).t?1:0}},{id:'am',l:'Morning athkar days',f:function(k){return dd(k).am?1:0}},{id:'pm',l:'Evening athkar days',f:function(k){return dd(k).pm?1:0}},
+{id:'fa',l:'Fasting days',f:function(k){return dd(k).f===true?1:0}},{id:'bed',l:'Bed made days',f:function(k){return dd(k).b?1:0}},
+{id:'care',l:'Body care days',f:function(k){return dd(k).c.length?1:0}},{id:'st',l:'Study hours',u:'h',f:function(k){return sTot(dd(k))/60}},
+{id:'wk',l:'Workouts',f:function(k){return (dd(k).w||[]).length}},{id:'mood',l:'Mood logged days',f:function(k){return (dd(k).mo||[]).length?1:0}},{id:'sd',l:'Screen time within goal (days)',f:function(k){return scOk(k)?1:0}},{id:'scv',l:'Screen time',u:'h',f:function(k){return dd(k).sc||0}}];
+S.habits.forEach(function(h){a.push({id:'h:'+h.id,l:'Habit: '+h.n,f:function(k){return hDone(h,k)?1:0}})});
+S.trackers.forEach(function(t){a.push({id:'t:'+t.id,l:t.e+' '+t.n,u:t.u,f:function(k){return dayVal(t,k)||0}})});return a}
+function mget(id){return MD().filter(function(m){return m.id==id})[0]}
+function gval(g,ks){var m=mget(g.m);if(!m)return 0;return ks.filter(function(k){return k<=TODAY}).reduce(function(a,k){return a+m.f(k)},0)}
+function ring(v,t,lab,id){var p=Math.min(100,t?v/t*100:0),vt=Math.round(v*10)/10;return '<div class="gl"><svg viewBox="0 0 36 36" width="68" height="68"><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--ac2)" stroke-width="4"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="'+(p>=100?'#16a34a':'var(--g1)')+'" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="'+p+' 100" transform="rotate(-90 18 18)"/><text x="18" y="20.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="currentColor">'+vt+'/'+t+'</text></svg><div class="gt">'+esc(lab)+'</div><button class="x" data-id="'+id+'" onclick="delGoal(this.dataset.id)">✕</button></div>'}
+function goalsBlock(){var ks=wkeys(D);return '<div class="card"><h2>🎯 Weekly goals</h2><div class="mut">Week of '+ks[0].slice(5)+' to '+ks[6].slice(5)+'</div><div class="gls">'+(GL().map(function(g){var m=mget(g.m);return m?ring(gval(g,ks),g.t,m.l,g.id):''}).join('')||'<div class="mut">No goals yet.</div>')+'</div><div class="add"><select id="gm">'+MD().map(function(m){return '<option value="'+m.id+'">'+esc(m.l)+(m.u?' ('+esc(m.u)+')':'')+'</option>'}).join('')+'</select><input id="gt" type="text" inputmode="decimal" placeholder="Per week" style="width:90px"><button onclick="addGoal()">Add</button></div></div>'}
+function addGoal(){var t=num(val('gt'));if(isNaN(t)||t<=0)return;GL().push({id:nid(),m:$('gm').value,t:t});save();draw()}
+function delGoal(id){S.goals=GL().filter(function(g){return g.id!=id});save();draw()}
+function cb(a,t){return '<button class="g" onclick="'+a+'">'+t+'</button>'}
+function exNames(){var o={};Object.keys(S.days).forEach(function(k){(S.days[k].w||[]).forEach(function(w){(w.ex||[]).forEach(function(x){o[x.n]=1})})});return Object.keys(o)}
+function addWk(){var x=day();x.w=x.w||[];var m=num(val('wm'));x.w.push({id:nid(),t:$('wt').value,m:isNaN(m)?0:m,n:val('wn'),ex:[]});save();draw()}
+function delWk(id){var x=day();x.w=(x.w||[]).filter(function(w){return w.id!=id});save();draw()}
+function addEx(id){var n=val('xn'+id);if(!n)return;var s=num(val('xs'+id)),r=num(val('xr'+id)),w=num(val('xw'+id));day().w.forEach(function(q){if(q.id==id)q.ex.push({n:n,s:isNaN(s)?1:s,r:isNaN(r)?0:r,w:isNaN(w)?0:w})});save();draw()}
+function delEx(id,i){day().w.forEach(function(q){if(q.id==id)q.ex.splice(i,1)});save();draw()}
+function wkBlock(){var W=dd(D).w||[];return '<div class="card"><h2>🏋️ Workout</h2>'+(W.map(function(w){var ty=WT.filter(function(t){return t[0]==w.t})[0]||WT[6];return '<div class="wkc"><div class="row" style="padding-top:0"><div class="grow"><b>'+ty[1]+' '+esc(w.t)+'</b> <span class="mut">'+(w.m?w.m+' min':'')+(w.n?' · '+esc(w.n):'')+'</span></div><button class="x" data-id="'+w.id+'" onclick="delWk(this.dataset.id)">✕</button></div>'+(w.ex||[]).map(function(x,i){return '<div class="row"><div class="grow">'+esc(x.n)+' <span class="mut">'+x.s+'×'+x.r+(x.w?' @ '+x.w+' kg':'')+'</span></div><button class="x" data-id="'+w.id+'" data-i="'+i+'" onclick="delEx(this.dataset.id,this.dataset.i)">✕</button></div>'}).join('')+'<div class="exf"><input id="xn'+w.id+'" type="text" list="xl" placeholder="Exercise"><input id="xs'+w.id+'" type="text" inputmode="decimal" placeholder="Sets"><input id="xr'+w.id+'" type="text" inputmode="decimal" placeholder="Reps"><input id="xw'+w.id+'" type="text" inputmode="decimal" placeholder="kg"><button class="g sm" data-id="'+w.id+'" onclick="addEx(this.dataset.id)">+</button></div></div>'}).join('')||'<div class="mut">Rest day. Log a workout when you train.</div>')+'<datalist id="xl">'+exNames().map(function(n){return '<option value="'+esc(n)+'">'}).join('')+'</datalist><div class="add"><select id="wt">'+WT.map(function(t){return '<option value="'+t[0]+'">'+t[1]+' '+t[0]+'</option>'}).join('')+'</select><input id="wm" type="text" inputmode="decimal" placeholder="Minutes" style="width:100px"><input id="wn" type="text" placeholder="Notes (optional)"><button onclick="addWk()">Add</button></div></div>'}
+function wkSum(ks){var W=[];ks.forEach(function(k){(dd(k).w||[]).forEach(function(w){W.push(w)})});if(!W.length)return '';var mn=W.reduce(function(a,w){return a+(w.m||0)},0),by={},best={};W.forEach(function(w){by[w.t]=(by[w.t]||0)+1;(w.ex||[]).forEach(function(x){if(!best[x.n]||x.w>best[x.n])best[x.n]=x.w})});
+var bs=Object.keys(by).sort(function(a,b){return by[b]-by[a]}),bx=Object.keys(best).filter(function(n){return best[n]>0}).sort(function(a,b){return best[b]-best[a]}).slice(0,6);
+return '<div class="card"><h2>🏋️ Workouts</h2><div class="kp"><div><b>'+W.length+'</b><span>sessions</span></div><div><b>'+hm(Math.round(mn))+'</b><span>training time</span></div></div>'+bs.map(function(t){return mbar(by[t],W.length,esc(t),by[t]+' sessions')}).join('')+(bx.length?'<div class="sl">Heaviest lifts</div>'+bx.map(function(n){return '<div class="row"><div class="grow">'+esc(n)+'</div><b>'+best[n]+' kg</b></div>'}).join(''):'')+'</div>'}
+function setHpM(v){hpM=v;draw()}
+function hpMove(d){hpY=Math.max(0,hpY+d);draw()}
+function hpScroll(){var e=document.querySelector('.hm');if(e&&hpY==0){var n=new Date(),doy=Math.floor((n-new Date(n.getFullYear(),0,0))/864e5);e.scrollLeft=Math.max(0,e.scrollWidth*doy/366-e.clientWidth/2)}}
+function heatCard(){var ms=MD(),m=mget(hpM)||ms[0],yr=new Date().getFullYear()-hpY,d=new Date(yr,0,1,12),end=new Date(yr,11,31,12),all=[],mx=0,act=0,i,c,r,k,v;
+for(i=0;i<(d.getDay()+6)%7;i++)all.push(null);
+while(d<=end){k=iso(d);v=k>TODAY?null:m.f(k);if(v>mx)mx=v;if(v>0)act++;all.push([k,v]);d.setDate(d.getDate()+1)}
+var cols=Math.ceil(all.length/7),g='';
+for(c=0;c<cols;c++){var lab='';for(r=0;r<7;r++){var q=all[c*7+r];if(q&&q[0].slice(8)=='01')lab=MON[parseInt(q[0].slice(5,7))-1]}g+='<span class="ml">'+lab+'</span>';
+for(r=0;r<7;r++){var q2=all[c*7+r];if(!q2)g+='<span></span>';else{var lv=q2[1]===null?'f':(q2[1]<=0?'0':Math.max(1,Math.ceil(q2[1]/(mx||1)*4)));g+='<i class="l'+lv+'" title="'+q2[0]+(q2[1]===null?'':': '+Math.round(q2[1]*100)/100)+'"></i>'}}}
+return '<div class="card"><h2>🗓 Year heatmap</h2><div class="dn"><button class="g" onclick="hpMove(1)">‹</button><div class="grow" style="text-align:center;font-weight:700">'+yr+'</div><button class="g" onclick="hpMove(-1)">›</button></div><select onchange="setHpM(this.value)" style="width:100%;margin-bottom:10px">'+ms.map(function(o){return '<option value="'+o.id+'"'+(o.id==m.id?' selected':'')+'>'+esc(o.l)+'</option>'}).join('')+'</select><div class="hm"><div class="hg">'+g+'</div></div><div class="mut" style="margin-top:6px">'+act+' active days in '+yr+'. Darker means more.</div></div>'}
+function insCard(){var ks=[],i,sl=S.trackers.filter(function(t){return /sleep/i.test(t.n)})[0],POS=['Happy','Calm','Grateful','Energetic','Excited'];
+for(i=89;i>=0;i--)ks.push(ago(i));
+var Z=ks.filter(logged).map(function(k){var x=dd(k),mo=x.mo||[];return{k:k,pr:PR.filter(function(p){return x.p[p]}).length,st:sTot(x),bed:!!x.b,am:!!x.am,wk:(x.w||[]).length>0,sl:sl?dayVal(sl,k):null,pos:mo.some(function(m){return POS.indexOf(m)>=0}),mo:mo.length>0,mood:mo}}),out=[];
+var h='<div class="card"><h2>💡 Insights</h2><div class="mut">From your last 90 days. These are patterns, not causes.</div>';
+if(Z.length<14)return h+'<div style="margin-top:8px">Keep logging for about two weeks and insights will show up here.</div></div>';
+var C=[['slept 7+ hours',function(z){return z.sl!==null&&z.sl>=7},function(z){return z.sl!==null}],['made your bed',function(z){return z.bed}],['prayed all 5',function(z){return z.pr==5}],['did morning athkar',function(z){return z.am}],['studied 1h+',function(z){return z.st>=60}],['worked out',function(z){return z.wk}]],
+O=[['you logged a positive mood',function(z){return z.pos},function(z){return z.mo},1],['you prayed all 5',function(z){return z.pr==5},null,1],['you studied',function(z){return z.st},null,0]];
+C.forEach(function(c,ci){O.forEach(function(o,oi){if((ci==2&&oi==1)||(ci==4&&oi==2))return;var A=[],B2=[];Z.forEach(function(z){if(c[2]&&!c[2](z))return;if(o[2]&&!o[2](z))return;(c[1](z)?A:B2).push(z)});if(A.length<5||B2.length<5)return;
+var f=function(a){return o[3]?a.filter(function(z){return o[1](z)}).length/a.length:a.reduce(function(s,z){return s+o[1](z)},0)/a.length},a=f(A),b=f(B2),sc=o[3]?Math.abs(a-b)*100:Math.abs(a-b)/1.3;if(o[3]?sc<15:Math.abs(a-b)<20)return;
+out.push({sc:sc,t:'On days you '+c[0]+', '+(o[3]?o[0]+' '+Math.round(a*100)+'% of the time, vs '+Math.round(b*100)+'% otherwise':'you studied '+hm(Math.round(a))+' on average, vs '+hm(Math.round(b))+' otherwise')+' ('+A.length+' vs '+B2.length+' days).'})})});
+out.sort(function(a,b){return b.sc-a.sc});var L=out.slice(0,5).map(function(x){return x.t});
+var ws=[0,0,0,0,0,0,0],wc=[0,0,0,0,0,0,0];Z.forEach(function(z){var w=wdi(z.k);ws[w]+=z.st;wc[w]++});var bw=-1,ba=0;ws.forEach(function(t,w){if(wc[w]>=3&&t/wc[w]>ba){ba=t/wc[w];bw=w}});if(bw>=0&&ba>0)L.push('Your best study day is '+DAYN[bw]+' ('+hm(Math.round(ba))+' on average).');
+var mc={};Z.forEach(function(z){z.mood.forEach(function(m){mc[m]=(mc[m]||0)+1})});var tm=Object.keys(mc).sort(function(a,b){return mc[b]-mc[a]})[0];if(tm)L.push('Your most common mood is '+tm.toLowerCase()+' ('+mc[tm]+' days).');
+return h+(L.length?'<ul style="margin:10px 0 0;padding-left:18px">'+L.map(function(t){return '<li style="margin-bottom:6px">'+esc(t)+'</li>'}).join('')+'</ul>':'<div style="margin-top:8px">No strong patterns yet. Keep logging.</div>')+'</div>'}
+/* layout */
+var STT='',TB={lgoals:'plan',screen:'body',todo:'today',mus:'today',study:'today',habits:'today',mood:'body',care:'body',bed:'today',cyc:'body',wk:'body',nums:'body',sched:'plan',goals:'plan',tasks:'plan'};
+function gearBtn(){return '<button class="g sm" title="Settings" onclick="togTheme()">⚙</button>'}
+function dayHead(pc,pn,dn,X){var d=new Date(D+'T12:00:00'),lab=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+return '<div class="dh"><div class="dn2"><button class="g sm" onclick="shift(-1)">‹</button><label class="dl"><b>'+lab+(D==TODAY?'':' · past day')+'</b><span class="mut">'+esc(hij(D))+'</span><input type="date" max="'+TODAY+'" value="'+D+'" onchange="if(this.value)pick(this.value)"></label><button class="g sm" onclick="shift(1)">›</button>'+(D==TODAY?'':'<button class="g sm" onclick="pick(TODAY)">Today</button>')+'<button class="g sm" title="Reorder blocks" onclick="togReo()">⇅</button>'+gearBtn()+'</div><div class="pb2"><i style="width:'+pc+'%"></i></div><div class="mut cap">'+pc+'% today · '+pn+'/5 prayers · '+hm(sTot(X))+' study · '+dn+'/'+hTot()+' habits</div></div>'}
+function setPanel(){return themePanel()+'<div class="card"><h2>💾 Data</h2><div class="mut" style="margin-bottom:8px"><span id="sy">'+esc(STT)+'</span></div><div class="add" style="margin:0"><button class="g" onclick="backup()">Backup</button><label class="sm">Restore<input type="file" accept=".json" hidden onchange="restore(this.files[0])"></label></div></div>'}
+/* pinned habits */
+var PINS=[['p:0','Fajr'],['p:1','Dhuhr'],['p:2','Asr'],['p:3','Maghrib'],['p:4','Isha'],['tj','Tahajjud'],['am','Morning athkar'],['pm','Evening athkar'],['fa','Fasted'],['bed','Made my bed'],['care','Body care'],['wk','Workout'],['sd','Screen time ok']],pinOpen=false;
+function PN(){return S.pins||(S.pins=[])}
+function pinLabel(p){var f=PINS.filter(function(x){return x[0]==p})[0];return f?f[1]:p}
+function pinDone(key,k){var x=dd(k);if(key.indexOf('p:')==0)return !!x.p[PR[+key.slice(2)]];if(key=='tj')return !!x.t;if(key=='am')return !!x.am;if(key=='pm')return !!x.pm;if(key=='fa')return x.f===true;if(key=='bed')return !!x.b;if(key=='care')return x.c.length>0;if(key=='wk')return (x.w||[]).length>0;if(key=='sd')return scOk(k);return false}
+function pinStk(key){var n=0,i=pinDone(key,TODAY)?0:1;while(i<3650&&pinDone(key,ago(i))){n++;i++}return n}
+function pinTap(k){if(k.indexOf('p:')==0)return togP(+k.slice(2));if(k=='tj')return togT();if(k=='am')return togAm();if(k=='pm')return togAp();if(k=='fa')return setF(true);if(k=='bed')return togB();if(k=='care')return opn('care');if(k=='wk'){S.hid=S.hid||{};S.hid.wk=false;return opn('wk')}if(k=='sd')return opn('screen')}
+function togPin(k){var P=PN(),j=P.indexOf(k);if(j<0){P.push(k);if(k=='wk'&&S.hid)S.hid.wk=false}else P.splice(j,1);save();draw()}
+function togPinOpen(){pinOpen=!pinOpen;draw()}
+function hTot(){return S.habits.length+PN().length}
+function hCnt(k){return S.habits.filter(function(h){return hDone(h,k)}).length+PN().filter(function(p){return pinDone(p,k)}).length}
+function habitsBlock(){var P=PN(),o='<div class="card"><h2>Habits</h2>';
+if(P.length)o+='<div class="pgrid">'+P.map(function(p){var on=pinDone(p,D),st=pinStk(p);return '<button class="pt'+(on?' on':'')+'" data-k="'+p+'" onclick="pinTap(this.dataset.k)"><span class="pc">'+(on?'✓':'')+'</span><span class="pl">'+esc(pinLabel(p))+'</span>'+(st?'<span class="ps">🔥'+st+'</span>':'')+'</button>'}).join('')+'</div>';
+o+='<div class="hbl">'+S.habits.map(function(x){return habitRow(x,true)}).join('')+'</div>';
+o+='<div class="add2"><button class="g sm" onclick="togPinOpen()">📌 '+(pinOpen?'Done':'Pin items')+'</button></div>';
+if(pinOpen)o+='<div class="chips" style="margin-top:8px">'+PINS.map(function(p){var on=P.indexOf(p[0])>=0;return '<button class="'+(on?'on':'')+'" data-k="'+p[0]+'" onclick="togPin(this.dataset.k)">'+(on?'✓ ':'')+esc(p[1])+'</button>'}).join('')+'</div>';
+return o+'<div class="add"><input id="ht" type="text" placeholder="New habit"><button onclick="addHabit()">Add</button></div></div>'}
+/* daily items, goals, schedule, screen time */
+var DEFOFF={tj:1,fa:1,study:1,wk:1,sd:1},ldOpen=false,rateM='w';
+var DIL=[['pr','Prayers (all 5)'],['tj','Tahajjud'],['am','Morning athkar'],['pm','Evening athkar'],['fa','Fasting'],['bed','Made my bed'],['care','Body care'],['mood','Mood'],['study','Study'],['wk','Workout'],['sd','Screen time'],['tasks','Tasks (left to do only)']];
+function dOn(key){var v=S.dSel&&S.dSel[key];return v===undefined?!DEFOFF[key]:v}
+function togLd(){ldOpen=!ldOpen;draw()}
+function togDI(key){S.dSel=S.dSel||{};if(key=='pr'){var on=!PR.every(function(p,i){return dOn('p:'+i)});PR.forEach(function(p,i){S.dSel['p:'+i]=on})}else S.dSel[key]=!dOn(key);save();draw()}
+function dayKeys(){var a=[];PR.forEach(function(p,i){a.push('p:'+i)});['tj','am','pm','fa','bed','care','mood','study','wk','sd'].forEach(function(x){a.push(x)});S.habits.forEach(function(h){a.push('h:'+h.id)});return a.filter(dOn)}
+function itemDone(key,k){var x=dd(k);if(key.indexOf('h:')==0){var h=S.habits.filter(function(q){return q.id==key.slice(2)})[0];return !!h&&hDone(h,k)}if(key=='mood')return !!(x.mo&&x.mo.length);if(key=='study')return sTot(x)>0;return pinDone(key,k)}
+function dayScore(k){var K=dayKeys();return K.length?K.filter(function(q){return itemDone(q,k)}).length/K.length:0}
+function leftItems(){var X=dd(D),L=[];
+PR.forEach(function(p,i){if(dOn('p:'+i)&&!X.p[p])L.push(cb('togP('+i+')','○ '+p))});
+if(dOn('tj')&&!X.t)L.push(cb('togT()','🌙 Tahajjud'));if(dOn('am')&&!X.am)L.push(cb('togAm()','☀️ Morning athkar'));if(dOn('pm')&&!X.pm)L.push(cb('togAp()','🌆 Evening athkar'));
+if(dOn('fa')&&X.f!==true)L.push(cb('setF(true)','🌙 Fasting?'));if(dOn('bed')&&!X.b)L.push(cb('togB()','🛏️ Make bed'));
+if(dOn('care')&&!X.c.length)L.push(cb("opn('care')",'🧴 Body care'));if(dOn('mood')&&!(X.mo&&X.mo.length))L.push(cb("opn('mood')",'🙂 Log mood'));
+if(dOn('study')&&!sTot(X))L.push(cb("opn('study')",'📚 Study'));if(dOn('wk')&&!(X.w&&X.w.length))L.push(cb("opn('wk')",'🏋️ Workout'));if(dOn('sd')&&X.sc==null)L.push(cb("opn('screen')",'📱 Screen time'));
+S.habits.forEach(function(h){if(dOn('h:'+h.id)&&!hDone(h,D))L.push(cb('togHabit('+h.id+')','🔥 '+esc(h.n)))});
+if(dOn('tasks'))S.tasks.filter(function(x){return !x.done&&(!x.due||x.due<=D)}).slice(0,6).forEach(function(x){L.push(cb('togTask('+x.id+')','✅ '+esc(x.t)+(x.due?' ('+x.due.slice(5)+')':'')))});return L}
+function todoBlock(){var L=leftItems(),o='<div class="card"><h2>📝 Left to do <button class="g sm" style="float:right;padding:4px 10px;font-size:12px" onclick="event.stopPropagation();togLd()">'+(ldOpen?'Done':'Choose')+'</button></h2>';
+if(ldOpen){var opts=DIL.map(function(d){return [d[0],d[1],d[0]=='pr'?PR.every(function(p,i){return dOn('p:'+i)}):dOn(d[0])]}).concat(S.habits.map(function(h){return ['h:'+h.id,'🔥 '+h.n,dOn('h:'+h.id)]}));
+return o+'<div class="mut" style="margin-bottom:8px">Pick what shows up here. These items also count toward your daily % score.</div><div class="chips">'+opts.map(function(p){return '<button class="'+(p[2]?'on':'')+'" data-k="'+p[0]+'" onclick="togDI(this.dataset.k)">'+(p[2]?'✓ ':'')+esc(p[1])+'</button>'}).join('')+'</div></div>'}
+return o+(L.length?'<div class="mut" style="margin-bottom:8px">Tap an item to mark it done</div><div class="chips">'+L.join('')+'</div>':'<div class="mut">All done for this day 🎉</div>')+'</div>'}
+function firstLog(){var f=null;Object.keys(S.days).forEach(function(k){if(logged(k)&&(!f||k<f))f=k});return f}
+function scoreOf(ks,f){var a=ks.filter(function(k){return k<=TODAY&&(!f||k>=f)});return a.length?Math.round(a.reduce(function(t,k){return t+dayScore(k)},0)/a.length*100):null}
+function setRate(m){rateM=m;draw()}
+function rateCard(){var f=firstLog(),R=[],i,ks;
+if(rateM=='w'){for(i=0;i<8;i++){ks=wkeys(ago(7*i));R.push({l:fmtDay(ks[0])+' – '+fmtDay(ks[6]),p:scoreOf(ks,f),cur:i==0})}}
+else{var n0=new Date();for(i=0;i<6;i++){var d=new Date(n0.getFullYear(),n0.getMonth()-i,1,12),e=new Date(d.getFullYear(),d.getMonth()+1,0,12),x=new Date(d);ks=[];while(x<=e){ks.push(iso(x));x.setDate(x.getDate()+1)}R.push({l:d.toLocaleDateString(undefined,{month:'long',year:'numeric'}),p:scoreOf(ks,f),cur:i==0})}}
+var best=Math.max.apply(null,R.map(function(r){return r.p===null?-1:r.p}));
+return '<div class="card"><h2>📊 Progress rate</h2><div class="mut">Share of your daily items you completed, averaged over each period. Choose the items in Left to do.</div><div class="seg" style="margin:8px 0">'+[['w','Weeks'],['m','Months']].map(function(m){return '<button class="'+(rateM==m[0]?'on':'')+'" data-m="'+m[0]+'" onclick="setRate(this.dataset.m)">'+m[1]+'</button>'}).join('')+'</div>'+R.map(function(r,i){var nx=R[i+1],dl=(r.p!==null&&nx&&nx.p!==null)?r.p-nx.p:null;return mbar(r.p||0,100,esc(r.l)+(r.cur?' <span class="pill">so far</span>':'')+(r.p!==null&&r.p===best&&best>0?' ⭐':''),(r.p===null?'–':r.p+'%')+(dl===null?'':' <span style="color:'+(dl>=0?'#16a34a':'var(--dn)')+'">'+(dl>=0?'▲':'▼')+Math.abs(dl)+'</span>'))}).join('')+'</div>'}
+function scoreKpi(ks){var f=firstLog(),a=scoreOf(ks,f),t=so,pv;so=t+1;pv=rng().ks;so=t;var b=scoreOf(pv,f),dl=(a!==null&&b!==null)?a-b:null;return '<div class="card"><div class="kp"><div><b>'+(a===null?'–':a+'%')+'</b><span>daily items done</span></div><div><b>'+(dl===null?'–':(dl>=0?'▲ ':'▼ ')+Math.abs(dl)+' pts')+'</b><span>vs previous '+sp+'</span></div></div></div>'}
+/* quarter and month goals */
+var lgM='q',lgQ=qkey(new Date()),lgMo=TODAY.slice(0,7),lgOpen=null;
+function qkey(d){return d.getFullYear()+'-Q'+(Math.floor(d.getMonth()/3)+1)}
+function LG(){return S.lg||(S.lg=[])}
+function lgKey(){return lgM=='q'?lgQ:lgMo}
+function lgPct(g){var a=g.ac||[];return a.length?Math.round(a.filter(function(x){return x.d}).length/a.length*100):0}
+function lgMode(m){lgM=m;lgOpen=null;draw()}
+function lgShift(n){if(lgM=='q'){var p=lgQ.split('-Q'),y=+p[0],q=+p[1]+n;while(q<1){q+=4;y--}while(q>4){q-=4;y++}lgQ=y+'-Q'+q}else{var d=new Date(lgMo+'-01T12:00:00');d.setMonth(d.getMonth()+n);lgMo=iso(d).slice(0,7)}lgOpen=null;draw()}
+function lgLabel(){if(lgM=='q'){var p=lgQ.split('-Q');return 'Q'+p[1]+' '+p[0]}return new Date(lgMo+'-01T12:00:00').toLocaleDateString(undefined,{month:'long',year:'numeric'})}
+function lgTog(id){lgOpen=lgOpen==id?null:id;draw()}
+function addLg(){var t=val('lgt');if(!t)return;var p=$('lgp')?$('lgp').value:'';LG().push({id:nid(),k:lgM,pd:lgKey(),t:t,par:p?+p:null,ac:[]});save();draw()}
+function delLg(id){S.lg=LG().filter(function(g){return g.id!=id});LG().forEach(function(g){if(g.par==id)g.par=null});if(lgOpen==id)lgOpen=null;save();draw()}
+function addLa(id){var t=val('la'+id);if(!t)return;var dd2=val('ld'+id);LG().forEach(function(g){if(g.id==id)g.ac.push({id:nid(),t:t,d:false,due:dd2})});save();draw()}
+function togLa(gid,aid){LG().forEach(function(g){if(g.id==gid)g.ac.forEach(function(a){if(a.id==aid)a.d=!a.d})});save();draw()}
+function delLa(gid,aid){LG().forEach(function(g){if(g.id==gid)g.ac=g.ac.filter(function(a){return a.id!=aid})});save();draw()}
+function lgBlock(){var k=lgKey(),L=LG().filter(function(g){return g.k==lgM&&g.pd==k}),o='<div class="card"><h2>🧭 Goals & actions</h2><div class="seg" style="margin-bottom:8px">'+[['q','Quarter'],['m','Month']].map(function(m){return '<button class="'+(lgM==m[0]?'on':'')+'" data-m="'+m[0]+'" onclick="lgMode(this.dataset.m)">'+m[1]+'</button>'}).join('')+'</div><div class="dn"><button class="g sm" onclick="lgShift(-1)">‹</button><div class="grow" style="text-align:center;font-weight:700">'+lgLabel()+'</div><button class="g sm" onclick="lgShift(1)">›</button></div>';
+o+=L.map(function(g){var p=lgPct(g),a=g.ac||[],par=g.par?LG().filter(function(q){return q.id==g.par})[0]:null,op=lgOpen==g.id;
+var h='<div class="lgc"><div class="row" style="padding-bottom:2px"><div class="grow" data-id="'+g.id+'" onclick="lgTog(this.dataset.id)" style="cursor:pointer"><b>'+esc(g.t)+'</b> <span class="mut">'+a.filter(function(x){return x.d}).length+'/'+a.length+' · '+p+'%</span>'+(par?'<div class="mut">↳ '+esc(par.t)+'</div>':'')+'</div><button class="x" data-id="'+g.id+'" onclick="delLg(this.dataset.id)">✕</button></div><div class="mb"><i style="width:'+p+'%"></i></div>';
+if(op)h+=a.map(function(x){return '<div class="row"><button class="chk '+(x.d?'on':'')+'" data-g="'+g.id+'" data-a="'+x.id+'" onclick="togLa(this.dataset.g,this.dataset.a)">'+(x.d?'✓':'')+'</button><div class="grow '+(x.d?'done':'')+'">'+esc(x.t)+(x.due?' <span class="pill" style="'+(!x.d&&x.due<TODAY?'color:var(--dn)':'')+'">'+x.due.slice(5)+'</span>':'')+'</div><button class="x" data-g="'+g.id+'" data-a="'+x.id+'" onclick="delLa(this.dataset.g,this.dataset.a)">✕</button></div>'}).join('')+'<div class="exf"><input id="la'+g.id+'" type="text" placeholder="Add an action"><input id="ld'+g.id+'" type="date" style="flex:1.3"><button class="g sm" data-id="'+g.id+'" onclick="addLa(this.dataset.id)">+</button></div>';
+return h+'</div>'}).join('')||'<div class="mut" style="margin-top:8px">No goals for this period yet.</div>';
+var par='';if(lgM=='m'){var qk=qkey(new Date(lgMo+'-01T12:00:00'));par='<select id="lgp"><option value="">Not linked to a quarter goal</option>'+LG().filter(function(g){return g.k=='q'&&g.pd==qk}).map(function(g){return '<option value="'+g.id+'">'+esc(g.t)+'</option>'}).join('')+'</select>'}
+return o+'<div class="add"><input id="lgt" type="text" placeholder="New goal">'+par+'<button onclick="addLg()">Add</button></div></div>'}
+/* screen time */
+function SCL(){return S.scl==null?3:S.scl}
+function scOk(k){var x=dd(k);if(x.sc==null)return false;return S.scm=='min'?x.sc>=SCL():x.sc<=SCL()}
+function setSc(){var v=pdur(val('scv'));if(isNaN(v)||v<0)return;day().sc=v;save();draw()}
+function clrSc(){var x=day();delete x.sc;save();draw()}
+function setScl(){var v=pdur(val('scl'));if(isNaN(v)||v<=0)return;S.scl=v;save();draw()}
+function setScm(m){S.scm=m;save();draw()}
+function screenBlock(){var X=dd(D),v=X.sc,ok=scOk(D),mn=S.scm=='min',T={f:'time'},st=stk(scOk);
+return '<div class="card"><h2>📱 Screen time'+(st?' <span class="pill">🔥 '+st+'</span>':'')+'</h2><div class="big">'+(v==null?'–':fmtT(T,v))+' <span class="mut" style="font-size:13px">goal: '+(mn?'at least ':'at most ')+fmtT(T,SCL())+'</span></div>'+(v==null?'':'<div class="mb"><i style="width:'+Math.min(100,v/SCL()*100)+'%;'+(ok?'':'background:var(--dn)')+'"></i></div><div class="mut" style="margin-top:4px">'+(ok?'✓ Within your goal':'✗ Outside your goal')+'</div>')+'<div class="exf" style="margin-top:10px"><input id="scv" type="text" inputmode="numeric" maxlength="5" placeholder="Today, hh:mm (e.g. 02:45)" oninput="tmask(this)"><button class="g sm" onclick="setSc()">Set</button>'+(v==null?'':'<button class="g sm" onclick="clrSc()">Clear</button>')+'</div><div class="sl">Daily goal</div><div class="exf"><select onchange="setScm(this.value)" style="flex:1.3"><option value="max"'+(mn?'':' selected')+'>At most</option><option value="min"'+(mn?' selected':'')+'>At least</option></select><input id="scl" type="text" inputmode="numeric" maxlength="5" oninput="tmask(this)" value="'+fmtT({f:'time'},SCL())+'" style="max-width:80px;text-align:center"><span class="mut" style="align-self:center">hh:mm</span><button class="g sm" onclick="setScl()">Save</button></div></div>'}
+function scSum(ks){var v=ks.map(function(k){return dd(k).sc}).filter(function(x){return x!=null});if(!v.length)return '';var avg=v.reduce(function(a,b){return a+b},0)/v.length,ok=ks.filter(scOk).length,mx=Math.max.apply(null,v)||1,T={f:'time'};
+return '<div class="card"><h2>📱 Screen time</h2><div class="kp"><div><b>'+fmtT(T,avg)+'</b><span>average per day</span></div><div><b>'+ok+'/'+v.length+'</b><span>days within goal</span></div></div><div class="bars tall">'+ks.map(function(k){var x=dd(k).sc;return '<i style="height:'+Math.max(4,(x||0)/mx*100)+'%;'+(x!=null&&!scOk(k)?'background:var(--dn)':'')+'" title="'+k+(x==null?'':': '+fmtT(T,x))+'"></i>'}).join('')+'</div></div>'}
+/* schedule */
+function fmtDay(k){return new Date(k+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}
+function evOn(k){var w=wdi(k);return SC().filter(function(e){if(e.dt)return e.dt==k;return e.d.indexOf(w)>=0&&(!e.fr||k>=e.fr)&&(!e.to||k<=e.to)}).sort(function(a,b){return a.s<b.s?-1:a.s>b.s?1:0})}
+function evHtml(e,L,ed,now){var ov=L.filter(function(o){return o.id!=e.id&&e.s<o.e&&o.s<e.e}),on=now&&e.s<=now&&now<e.e;return '<div class="ev" style="border-left:4px solid '+SCOL[e.c||0]+'"><div class="grow"><b>'+esc(e.n)+'</b>'+(on?' <span class="pill">now</span>':'')+(e.dt?' <span class="pill">one time</span>':'')+'<div class="mut">'+e.s+' – '+e.e+(e.p?' · '+esc(e.p):'')+(ov.length?' · ⚠️ overlaps '+esc(ov[0].n):'')+'</div>'+(e.nt?'<div class="mut">'+esc(e.nt)+'</div>':'')+'</div>'+(ed?'<button class="x" data-id="'+e.id+'" onclick="editEv(this.dataset.id)">✎</button>':'')+'</div>'}
+function schedBlock(){var L=evOn(D),now=D==TODAY?new Date().toTimeString().slice(0,5):null,up=[],i;
+for(i=1;i<=14&&up.length<3;i++){var k=ago(-i,D);evOn(k).forEach(function(e){if(up.length<3)up.push({k:k,e:e})})}
+var nx=now?L.filter(function(e){return e.s>now})[0]:null;
+return '<div class="card"><h2>📅 Schedule'+(D==TODAY?' today':'')+'</h2>'+(nx?'<div class="mut" style="margin-bottom:6px">Next up: '+esc(nx.n)+' at '+nx.s+'</div>':'')+(L.map(function(e){return evHtml(e,L,false,now)}).join('')||'<div class="mut">Nothing scheduled.</div>')+(up.length?'<div class="sl">Coming up</div>'+up.map(function(u){return '<div class="row"><div class="grow"><b>'+esc(u.e.n)+'</b> <span class="mut">'+fmtDay(u.k)+' · '+u.e.s+'</span></div></div>'}).join(''):'')+'<div class="add"><button class="g" data-t="sched" onclick="go(this.dataset.t)">Edit schedule</button></div></div>'}
+function schShift(n){schDate=ago(-n*7,schDate);draw()}
+function setSdate(k){schDate=k;draw()}
+function sfSet(k,v){schF[k]=v}
+function sfDay(i){var j=schF.d.indexOf(+i);if(j<0)schF.d.push(+i);else schF.d.splice(j,1);draw()}
+function sfCol(i){schF.c=+i;draw()}
+function sfMode(v){schF.one=v=='1';if(schF.one&&!schF.dt)schF.dt=schDate;draw()}
+function resetEv(){schE=null;schF={n:'',s:'',e:'',p:'',c:0,d:[],one:false,dt:'',fr:'',to:'',nt:''}}
+function saveEv(){if(!schF.n||!schF.s||!schF.e||schF.e<=schF.s)return;if(schF.one?!schF.dt:!schF.d.length)return;var o={n:schF.n,s:schF.s,e:schF.e,p:schF.p,c:schF.c,nt:schF.nt,d:schF.one?[]:schF.d.slice().sort(),dt:schF.one?schF.dt:'',fr:schF.one?'':schF.fr,to:schF.one?'':schF.to};if(schE!==null)SC().forEach(function(e){if(e.id==schE)Object.assign(e,o)});else{o.id=nid();SC().push(o)}resetEv();save();draw()}
+function editEv(id){var e=SC().filter(function(x){return x.id==id})[0];if(!e)return;schE=e.id;schF={n:e.n,s:e.s,e:e.e,p:e.p||'',c:e.c||0,d:(e.d||[]).slice(),one:!!e.dt,dt:e.dt||'',fr:e.fr||'',to:e.to||'',nt:e.nt||''};draw()}
+function cancelEv(){resetEv();draw()}
+function delEv(id){S.sch=SC().filter(function(e){return e.id!=id});resetEv();save();draw()}
+function timeline(L){var m=function(t){return parseInt(t.slice(0,2))*60+parseInt(t.slice(3))},a=Math.min(420,Math.floor(Math.min.apply(null,L.map(function(e){return m(e.s)}))/60)*60),b=Math.max(1200,Math.ceil(Math.max.apply(null,L.map(function(e){return m(e.e)}))/60)*60),H=44,cols=[],ev=L.map(function(e){var c=0;while(cols[c]&&cols[c]>m(e.s))c++;cols[c]=m(e.e);return{e:e,c:c}}),nc=cols.length,h,o='<div class="tl" style="height:'+((b-a)/60*H)+'px">';
+for(h=a;h<b;h+=60)o+='<div class="th2" style="top:'+((h-a)/60*H)+'px"><span>'+String(h/60).padStart(2,'0')+':00</span></div>';
+ev.forEach(function(x){var e=x.e;o+='<div class="tb2" data-id="'+e.id+'" onclick="editEv(this.dataset.id)" style="top:'+((m(e.s)-a)/60*H)+'px;height:'+Math.max(22,(m(e.e)-m(e.s))/60*H-2)+'px;left:calc(46px + (100% - 46px) * '+(x.c/nc)+');width:calc((100% - 46px) / '+nc+' - 3px);background:'+SCOL[e.c||0]+'"><b>'+esc(e.n)+'</b>'+(e.p?'<span>'+esc(e.p)+'</span>':'')+'</div>'});return o+'</div>'}
+function schedView(){var ks=wkeys(schDate),L=evOn(schDate),o='<h1>Schedule</h1><div class="sub">Your uni timetable and fixed plans</div>';
+o+='<div class="dn"><button class="g sm" onclick="schShift(-1)">‹</button><div class="grow" style="text-align:center;font-weight:700">'+fmtDay(ks[0])+' – '+fmtDay(ks[6])+'</div><button class="g sm" onclick="schShift(1)">›</button><button class="g sm" data-k="'+TODAY+'" onclick="setSdate(this.dataset.k)">Today</button></div>';
+o+='<div class="fl" style="margin-bottom:10px">'+ks.map(function(k,i){return '<button class="'+(k==schDate?'on':'')+'" data-k="'+k+'" onclick="setSdate(this.dataset.k)">'+DAYN[i]+' '+k.slice(8)+(evOn(k).length?' •':'')+'</button>'}).join('')+'</div>';
+o+='<div class="card"><h2>'+new Date(schDate+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})+'</h2>'+(L.length?timeline(L)+'<div class="sl">Details</div>'+L.map(function(e){return evHtml(e,L,true,null)}).join(''):'<div class="mut">Nothing planned.</div>')+'</div>';
+o+='<div class="card"><h2>'+(schE!==null?'Edit event':'Add to schedule')+'</h2><input type="text" placeholder="Title (e.g. Audit class)" value="'+esc(schF.n)+'" data-k="n" oninput="sfSet(this.dataset.k,this.value)"><div class="seg" style="margin:10px 0">'+[['0','Every week'],['1','One time']].map(function(m){return '<button class="'+((schF.one?'1':'0')==m[0]?'on':'')+'" data-v="'+m[0]+'" onclick="sfMode(this.dataset.v)">'+m[1]+'</button>'}).join('')+'</div>';
+if(schF.one)o+='<label class="mut">Date <input type="date" value="'+schF.dt+'" data-k="dt" onchange="sfSet(this.dataset.k,this.value)"></label>';
+else o+='<div class="chips" style="margin-bottom:10px">'+DAYN.map(function(n,i){return '<button class="'+(schF.d.indexOf(i)>=0?'on':'')+'" data-i="'+i+'" onclick="sfDay(this.dataset.i)">'+n+'</button>'}).join('')+'</div><div class="add" style="margin:0"><label class="mut">From <input type="date" value="'+schF.fr+'" data-k="fr" onchange="sfSet(this.dataset.k,this.value)"></label><label class="mut">Until <input type="date" value="'+schF.to+'" data-k="to" onchange="sfSet(this.dataset.k,this.value)"></label></div><div class="mut" style="margin:4px 0 0">From and Until are optional (for example your semester dates).</div>';
+o+='<div class="add" style="margin:10px 0"><label class="mut">Start <input type="text" inputmode="numeric" maxlength="5" placeholder="hh:mm" value="'+schF.s+'" data-k="s" oninput="tmask(this);sfSet(this.dataset.k,tnorm(this.value))" style="width:78px;text-align:center"></label><label class="mut">End <input type="text" inputmode="numeric" maxlength="5" placeholder="hh:mm" value="'+schF.e+'" data-k="e" oninput="tmask(this);sfSet(this.dataset.k,tnorm(this.value))" style="width:78px;text-align:center"></label></div><input type="text" placeholder="Place (optional)" value="'+esc(schF.p)+'" data-k="p" oninput="sfSet(this.dataset.k,this.value)"><input type="text" style="margin-top:8px" placeholder="Notes (optional)" value="'+esc(schF.nt)+'" data-k="nt" oninput="sfSet(this.dataset.k,this.value)"><div class="sw" style="margin:12px 0">'+SCOL.map(function(c,i){return '<button style="background:'+c+';'+(schF.c==i?'outline:3px solid var(--tx)':'')+'" data-i="'+i+'" onclick="sfCol(this.dataset.i)"></button>'}).join('')+'</div><div class="add" style="margin:0"><button onclick="saveEv()">'+(schE!==null?'Save changes':'Add')+'</button>'+(schE!==null?'<button class="g" onclick="cancelEv()">Cancel</button><button class="g" data-id="'+schE+'" onclick="delEv(this.dataset.id)">Delete</button>':'')+'</div><div class="mut" style="margin-top:8px">Needs a title, an end time after the start, and '+(schF.one?'a date':'at least one day')+'.</div></div>';
+o+='<div class="card"><h2>This week</h2>'+ks.map(function(k,i){return '<div class="row"><b style="width:52px">'+DAYN[i]+' '+k.slice(8)+'</b><div class="grow mut">'+(evOn(k).map(function(e){return e.s+' '+esc(e.n)}).join(' · ')||'–')+'</div></div>'}).join('')+'</div>';return o}
+/* hh:mm inputs */
+function tmask(el){var r=el.value,m=/^(\d{1,2}):(\d{0,2})$/.exec(r);if(m){el.value=m[1]+':'+m[2];return}var d=r.replace(/\D/g,'').slice(0,4);if(d.length<3){el.value=d;return}el.value=d.length==3?d[0]+':'+d.slice(1):d.slice(0,2)+':'+d.slice(2)}
+function tnorm(v,mx){var m=/^(\d{1,2}):(\d{2})$/.exec(String(v).trim());if(!m)return '';var h=+m[1],n=+m[2];if(n>59||h>(mx==null?23:mx))return '';return String(h).padStart(2,'0')+':'+String(n).padStart(2,'0')}
+function pdur(raw){var n=/[.,]/.test(raw)?raw:tnorm(raw,99);return n?num(n):NaN}
 /* offline storage */
 var DB=null,UID=null,ready=false;
-function setStat(){var e=$('sy');if(!e)return;var d=S.lb?Math.floor((Date.now()-S.lb)/864e5):null;e.textContent='\ud83d\udcbe Saved on this device \u00b7 '+(d===null?'never backed up \u26a0\ufe0f':d===0?'backed up today':'backed up '+d+'d ago'+(d>=7?' \u26a0\ufe0f':''))}
+function setStat(){var d=S.lb?Math.floor((Date.now()-S.lb)/864e5):null;STT='\ud83d\udcbe Saved on this device \u00b7 '+(d===null?'never backed up \u26a0\ufe0f':d===0?'backed up today':'backed up '+d+'d ago'+(d>=7?' \u26a0\ufe0f':''));var e=$('sy');if(e)e.textContent=STT}
 function schedSync(){setStat()}
 async function backup(){var t=await bundle(),b=new Blob([t],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='life-tracker-backup-'+TODAY+'.json';document.body.appendChild(a);a.click();a.remove();S.lb=Date.now();save()}
-function restore(f){if(!f)return;var r=new FileReader();r.onload=async function(){try{var o=JSON.parse(r.result);if(!o||!o.tasks||!o.days)throw 0;var I=o._img||{};delete o._img;for(var k in I)if(I[k])await iput(k,I[k]);S=o;save();location.reload()}catch(e){var el=$('sy');if(el)el.textContent='\u26a0\ufe0f That file could not be restored'}};r.readAsText(f)}
-applyTheme();draw();setStat();
+function restore(f){if(!f)return;var r=new FileReader();r.onload=async function(){try{var o=JSON.parse(r.result);if(!o||!o.tasks||!o.days)throw 0;var I=o._img||{};delete o._img;for(var k in I)if(I[k])await iput(k,I[k]);S=o;save();location.reload()}catch(e){STT='\u26a0\ufe0f That file could not be restored';var el=$('sy');if(el)el.textContent=STT}};r.readAsText(f)}
+setStat();applyTheme();draw();
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
 </script>
