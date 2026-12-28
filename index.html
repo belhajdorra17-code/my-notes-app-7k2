@@ -184,7 +184,7 @@ function setF(v){var x=day();x.f=x.f===v?null:v;save();draw()}
 function togB(){var x=day();x.b=!x.b;save();draw()}
 function cItems(){return S.care.concat(dd(D).c.filter(function(n){return S.care.indexOf(n)<0}))}
 function togC(i){var n=cItems()[i],x=day(),j=x.c.indexOf(n);if(j<0)x.c.push(n);else x.c.splice(j,1);save();draw()}
-function addC(){var t=val('ct');if(!t)return;if(S.care.indexOf(t)<0)S.care.push(t);var x=day();if(x.c.indexOf(t)<0)x.c.push(t);save();draw()}
+function addC(){var t=val('ct');if(!t)return;if(S.care.indexOf(t)<0)S.care.push(t);save();draw()}
 function mins(s,e){var a=s.split(':'),b=e.split(':'),m=(parseInt(b[0])*60+parseInt(b[1]))-(parseInt(a[0])*60+parseInt(a[1]));return m<0?m+1440:m}
 function hm(m){return Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m'}
 function sTot(x){return x.s.reduce(function(a,y){return a+mins(y.s,y.e)},0)}
@@ -201,7 +201,7 @@ B.care='<div class="card"><h2>🧴 Body care <button class="g" style="float:righ
 B.study='<div class="card"><h2>📚 Study <span class="pill">'+hm(sTot(X))+'</span></h2>'+X.s.map(function(y,i){return '<div class="row"><div class="grow"><b>'+esc(y.j)+'</b> <span class="mut">'+y.s+' – '+y.e+'</span></div><span class="pill">'+hm(mins(y.s,y.e))+'</span><button class="x" onclick="delS('+i+')">✕</button></div>'}).join('')+'<div class="add"><input id="sj" type="text" list="sl" placeholder="Subject" style="flex:1 1 100%"><datalist id="sl">'+S.subj.map(function(s){return '<option value="'+esc(s)+'">'}).join('')+'</datalist><label class="mut">Start <input id="ss" type="text" inputmode="numeric" maxlength="5" placeholder="hh:mm" oninput="tmask(this)" style="width:78px;text-align:center"></label><label class="mut">End <input id="se" type="text" inputmode="numeric" maxlength="5" placeholder="hh:mm" oninput="tmask(this)" style="width:78px;text-align:center"></label><button onclick="addS()">Add</button></div></div>';
 return o}
 /* collapse */
-var ad=null,tx=null,gf='all',GR={lgoals:'work',screen:'body',todo:'work',goals:'work',sched:'work',mus:'faith',mood:'mind',cyc:'body',bed:'body',care:'body',study:'work',habits:'work',tasks:'work',nums:'body'},TT={lgoals:'🧭 Goals & actions',screen:'📱 Screen time',todo:'📝 Left to do',goals:'🎯 Weekly goals',sched:'📅 Schedule',mus:'🕌 Muslim',mood:'🙂 Mood',cyc:'🌸 Cycle',bed:'🛏️ Made my bed',care:'🧴 Body care',study:'📚 Study',habits:'🔥 Habits',tasks:'✅ Tasks',nums:'📈 Trackers'},PL={lgoals:'Add a goal',goals:'Add a goal',mood:'Add your own mood',care:'Add a step',study:'Add a session',habits:'Add a habit',tasks:'Add a task'};
+var ad=null,tx=null,gf='all',GR={prod:'body',lgoals:'work',screen:'body',todo:'work',goals:'work',sched:'work',mus:'faith',mood:'mind',cyc:'body',bed:'body',care:'body',study:'work',habits:'work',tasks:'work',nums:'body'},TT={prod:'🛍️ Products',lgoals:'🧭 Goals & actions',screen:'📱 Screen time',todo:'📝 Left to do',goals:'🎯 Weekly goals',sched:'📅 Schedule',mus:'🕌 Muslim',mood:'🙂 Mood',cyc:'🌸 Cycle',bed:'🛏️ Made my bed',care:'🧴 Body care',study:'📚 Study',habits:'🔥 Habits',tasks:'✅ Tasks',nums:'📈 Trackers'},PL={lgoals:'Add a goal',goals:'Add a goal',mood:'Add your own mood',study:'Add a session',habits:'Add a habit',tasks:'Add a task'};
 function tg(k){S.open=S.open||{};var was=S.open[k];Object.keys(S.open).forEach(function(x){if(TB[x]==TB[k])delete S.open[x]});if(!was)S.open[k]=true;save();draw()}
 function tgAll(){var any=S.order.some(function(k){return !(S.open||{})[k]});S.open={};if(any)S.order.forEach(function(k){S.open[k]=true});save();draw()}
 function setAd(k){ad=(k&&ad!=k)?k:null;draw()}
@@ -211,13 +211,14 @@ function sm(k){var X=dd(D),mo=X.mo||[],sy=(X.sy||[]).length;
 if(k=='todo'){var n0=leftItems().length;return n0?n0+' left':'all done 🎉'}
 if(k=='goals'){var ks0=wkeys(D),g0=GL().filter(function(g){var m=mget(g.m);return m&&gval(g,ks0)>=g.t}).length;return GL().length?g0+'/'+GL().length+' reached':'no goals yet'}
 if(k=='sched'){var L0=evOn(D);return L0.length?L0.length+' · first at '+L0[0].s:'free day'}
+if(k=='prod'){var pa=PRS().filter(function(p){return !p.fin}).length;return pa+' in use · '+fmt(spendIn(TODAY.slice(0,7)))+' '+cur()+' this month'}
 if(k=='lgoals'){var qa=LG().filter(function(g){return g.k=='q'&&g.pd==qkey(new Date())}),ma=LG().filter(function(g){return g.k=='m'&&g.pd==TODAY.slice(0,7)});var av=function(a){return a.length?Math.round(a.reduce(function(t,g){return t+lgPct(g)},0)/a.length)+'%':'–'};return 'Quarter '+qa.length+' ('+av(qa)+') · Month '+ma.length+' ('+av(ma)+')'}
 if(k=='screen')return X.sc==null?'not logged':fmtT({f:'time'},X.sc)+(scOk(D)?' ✓':' ✗');
 if(k=='mus'){var pn=PR.filter(function(p){return X.p[p]}).length,a=(X.am?1:0)+(X.pm?1:0);return pn+'/5 prayers'+(X.t?' · tahajjud':'')+(X.f===true?' · fasted':'')+(a?' · athkar '+a+'/2':'')}
 if(k=='mood')return mo.length?mo.join(', '):'not set';
 if(k=='cyc')return X.pf>0?FLOW[X.pf-1]+(sy?' · '+sy+' symptoms':''):(sy?sy+' symptoms':'nothing logged');
 if(k=='bed')return X.b?'done ✓':'not yet';
-if(k=='care')return X.c.length+'/'+S.care.length+' steps';
+if(k=='care'){if(!anySched())return X.c.length+'/'+S.care.length+' steps';var d2=dueSteps(D);return d2.filter(function(n){return X.c.indexOf(n)>=0}).length+'/'+d2.length+' due steps'}
 if(k=='study')return sTot(X)?hm(sTot(X)):'none yet';
 if(k=='habits')return hCnt(D)+'/'+hTot();
 if(k=='tasks')return S.tasks.filter(function(x){return !x.done}).length+' open';
@@ -260,18 +261,18 @@ return '<div class="card"><h2>🕌 Muslim</h2><div class="sl">Prayers <span clas
 function quick(id,v){var L=S.logs[id]=S.logs[id]||{};(L[D]=L[D]||[]).push(v);save();draw()}
 function clrT(){S.tasks=S.tasks.filter(function(x){return!x.done});save();draw()}
 function trackBlock(){return S.trackers.map(trackerCard).join('')+'<div class="card"><h2>New tracker</h2><div class="add" style="margin:0"><input id="ne" type="text" placeholder="😀" style="width:60px;flex:none"><input id="nn" type="text" placeholder="Name (e.g. Steps)"><input id="nu" type="text" placeholder="Unit" style="width:90px;flex:none"><select id="nm"><option value="sum">Daily total</option><option value="avg">Daily average</option></select><select id="nf"><option value="">Number</option><option value="money">Money (2 decimals)</option><option value="time">Time (h:mm)</option></select><button onclick="addTracker()">Create</button></div></div>'}
-var B={},reo=false,NM={lgoals:'Goals & actions',screen:'Screen time',todo:'Left to do',goals:'Weekly goals',sched:'Schedule',mus:'Muslim',mood:'Mood',cyc:'Cycle',pr:'Prayers',fa:'Fasting',bed:'Made my bed',care:'Body care',study:'Study',habits:'Habits',tasks:'Next tasks',nums:'Trackers'};
+var B={},reo=false,NM={prod:'Products',lgoals:'Goals & actions',screen:'Screen time',todo:'Left to do',goals:'Weekly goals',sched:'Schedule',mus:'Muslim',mood:'Mood',cyc:'Cycle',pr:'Prayers',fa:'Fasting',bed:'Made my bed',care:'Body care',study:'Study',habits:'Habits',tasks:'Next tasks',nums:'Trackers'};
 function togReo(){reo=!reo;draw()}
 function mv(k,d){var ks=S.order.filter(function(x){return TB[x]==TB[k]}),i=ks.indexOf(k),j=i+d;if(j<0||j>=ks.length)return;var p=S.order.indexOf(k),q=S.order.indexOf(ks[j]),t=S.order[p];S.order[p]=S.order[q];S.order[q]=t;save();draw()}
-function blocks(t){ensureOrder();B.nums=trackBlock2();B.mus=musBlock();B.mood=moodBlock();B.cyc=cycBlock();B.todo=todoBlock();B.goals=goalsBlock();B.sched=schedBlock();B.habits=habitsBlock();B.lgoals=lgBlock();B.screen=screenBlock();
+function blocks(t){ensureOrder();B.nums=trackBlock2();B.mus=musBlock();B.mood=moodBlock();B.cyc=cycBlock();B.todo=todoBlock();B.goals=goalsBlock();B.sched=schedBlock();B.habits=habitsBlock();B.lgoals=lgBlock();B.screen=screenBlock();B.care=careBlock();B.prod=prodBlock();
 var ks=S.order.filter(function(k){return TB[k]==t});
 if(reo)return '<div class="card"><h2>Reorder blocks</h2>'+ks.map(function(k,i){return '<div class="row"><div class="grow">'+NM[k]+'</div><button class="g sm" data-k="'+k+'" onclick="hideB(this.dataset.k)">'+(S.hid&&S.hid[k]?'Show':'Hide')+'</button><button class="g sm" '+(i?'':'disabled')+' data-k="'+k+'" onclick="mv(this.dataset.k,-1)">↑</button><button class="g sm" '+(i==ks.length-1?'disabled':'')+' data-k="'+k+'" onclick="mv(this.dataset.k,1)">↓</button></div>'}).join('')+'<div class="add"><button onclick="togReo()">Done</button></div></div>';
 return ks.filter(function(k){return !(S.hid&&S.hid[k])}).map(wrapB).join('')}
 /* edit care + summary */
 var editC=false,sp='month',so=0;
 function togEdit(){editC=!editC;draw()}
-function renC(i,v){v=v.trim();var o=S.care[i];if(!v||v==o||S.care.indexOf(v)>=0)return draw();S.care[i]=v;Object.keys(S.days).forEach(function(k){var c=S.days[k].c,j=c.indexOf(o);if(j>=0)c[j]=v});save();draw()}
-function delC(i){S.care.splice(i,1);save();draw()}
+function renC(i,v){v=v.trim();var o=S.care[i];if(!v||v==o||S.care.indexOf(v)>=0)return draw();S.care[i]=v;if(S.cs&&S.cs[o]){S.cs[v]=S.cs[o];delete S.cs[o]}(S.pr||[]).forEach(function(p){p.lk=(p.lk||[]).map(function(q){return q==o?v:q})});Object.keys(S.days).forEach(function(k){var c=S.days[k].c,j=c.indexOf(o);if(j>=0)c[j]=v});save();draw()}
+function delC(i){var n=S.care[i];S.care.splice(i,1);if(S.cs)delete S.cs[n];save();draw()}
 function setSp(p){sp=p;so=0;draw()}
 function moveSp(d){so=Math.max(0,so+d);draw()}
 function rng(){var t=new Date(TODAY+'T12:00:00'),a,b,lab,o={month:'short',day:'numeric'};
@@ -292,7 +293,7 @@ o+='<div class="card"><h2>📿 Athkar</h2>'+mbar(am,n,'Morning')+mbar(pm,n,'Even
 o+=moodCard(ks);
 var CI=cycInfo(),sy=Object.keys(sc).sort(function(a,b){return sc[b]-sc[a]});o+='<div class="card"><h2>🌸 Cycle</h2><div class="kp"><div><b>'+pdd+'</b><span>period days</span></div><div><b>'+(CI.avgC?CI.avgC+'d':'–')+'</b><span>avg cycle length</span></div></div>'+sy.map(function(s){return mbar(sc[s],n,esc(s),sc[s]+' days')}).join('')+'</div>';
 var cs=Object.keys(cc).sort(function(a,b){return cc[b]-cc[a]});
-o+='<div class="card"><h2>🧴 Body care</h2>'+(cs.map(function(s){return mbar(cc[s],n,esc(s))}).join('')||'<div class="mut">Nothing logged yet.</div>')+'</div>';
+o+=careSum(ks,cc,n)+prodSum(ks);
 var bk=[];if(sp=='year'){for(var m=0;m<12;m++)bk.push(0);ks.forEach(function(k){bk[parseInt(k.slice(5,7))-1]+=sTot(dd(k))})}else ks.forEach(function(k){bk.push(sTot(dd(k)))});
 var mx=Math.max.apply(null,bk)||1,ss=Object.keys(sb).sort(function(a,b){return sb[b]-sb[a]});
 o+='<div class="card"><h2>📚 Study</h2><div class="mut">'+sd+' days studied'+(sd?' · avg '+hm(Math.round(st/sd))+' per study day':'')+'</div><div class="bars tall">'+bk.map(function(v){return '<i style="height:'+Math.max(4,v/mx*100)+'%" title="'+hm(v)+'"></i>'}).join('')+'</div><div class="mut" style="display:flex;justify-content:space-between"><span>'+(sp=='year'?'Jan':ks[0].slice(5))+'</span><span>'+(sp=='year'?'Dec':ks[n-1].slice(5))+'</span></div>'+ss.map(function(j){return mbar(sb[j],st,esc(j),hm(sb[j]))}).join('')+'</div>';
@@ -378,7 +379,7 @@ var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'
 var schD=(new Date().getDay()+6)%7,schF={n:'',s:'',e:'',p:'',c:0,d:[],one:false,dt:'',fr:'',to:'',nt:''},schE=null,schDate=TODAY,hpM='p5',hpY=0;
 function GL(){return S.goals||(S.goals=[])}
 function SC(){return S.sch||(S.sch=[])}
-function ensureOrder(){S.goals=GL().filter(function(g){return g.m!='wk'});S.habits.forEach(function(h){if(h.r){delete h.r;delete h.v}});S.order=S.order||[];['todo','goals','sched'].forEach(function(id,i){if(S.order.indexOf(id)<0)S.order.splice(i,0,id)});S.order=S.order.filter(function(k){return k!='wk'});if(S.order.indexOf('lgoals')<0)S.order.splice(Math.max(0,S.order.indexOf('goals'))+1,0,'lgoals');if(S.order.indexOf('screen')<0)S.order.push('screen')}
+function ensureOrder(){S.goals=GL().filter(function(g){return g.m!='wk'});S.habits.forEach(function(h){if(h.r){delete h.r;delete h.v}});S.order=S.order||[];['todo','goals','sched'].forEach(function(id,i){if(S.order.indexOf(id)<0)S.order.splice(i,0,id)});S.order=S.order.filter(function(k){return k!='wk'});if(S.order.indexOf('prod')<0){var ci2=S.order.indexOf('care');S.order.splice(ci2<0?S.order.length:ci2+1,0,'prod')}if(S.order.indexOf('lgoals')<0)S.order.splice(Math.max(0,S.order.indexOf('goals'))+1,0,'lgoals');if(S.order.indexOf('screen')<0)S.order.push('screen')}
 function hideB(k){S.hid=S.hid||{};S.hid[k]=!S.hid[k];save();draw()}
 function opn(k){S.open=S.open||{};Object.keys(S.open).forEach(function(x){if(TB[x]==TB[k])delete S.open[x]});S.open[k]=true;if(TB[k])tab=TB[k];save();draw()}
 function hij(k){try{var d=new Date(k+'T12:00:00');d.setDate(d.getDate()+(S.hj||0));return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){return ''}}
@@ -425,7 +426,7 @@ var ws=[0,0,0,0,0,0,0],wc=[0,0,0,0,0,0,0];Z.forEach(function(z){var w=wdi(z.k);w
 var mc={};Z.forEach(function(z){z.mood.forEach(function(m){mc[m]=(mc[m]||0)+1})});var tm=Object.keys(mc).sort(function(a,b){return mc[b]-mc[a]})[0];if(tm)L.push('Your most common mood is '+tm.toLowerCase()+' ('+mc[tm]+' days).');
 return h+(L.length?'<ul style="margin:10px 0 0;padding-left:18px">'+L.map(function(t){return '<li style="margin-bottom:6px">'+esc(t)+'</li>'}).join('')+'</ul>':'<div style="margin-top:8px">No strong patterns yet. Keep logging.</div>')+'</div>'}
 /* layout */
-var STT='',TB={lgoals:'plan',screen:'body',todo:'today',mus:'today',study:'today',habits:'today',mood:'body',care:'body',bed:'today',cyc:'body',nums:'body',sched:'plan',goals:'plan',tasks:'plan'};
+var STT='',TB={prod:'body',lgoals:'plan',screen:'body',todo:'today',mus:'today',study:'today',habits:'today',mood:'body',care:'body',bed:'today',cyc:'body',nums:'body',sched:'plan',goals:'plan',tasks:'plan'};
 function gearBtn(){return '<button class="g sm" title="Settings" onclick="togTheme()">⚙</button>'}
 function dayHead(pc,pn,dn,X){var d=new Date(D+'T12:00:00'),lab=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
 return '<div class="dh"><div class="dn2"><button class="g sm" onclick="shift(-1)">‹</button><label class="dl"><b>'+lab+(D==TODAY?'':' · past day')+'</b><span class="mut">'+esc(hij(D))+'</span><input type="date" max="'+TODAY+'" value="'+D+'" onchange="if(this.value)pick(this.value)"></label><button class="g sm" onclick="shift(1)">›</button>'+(D==TODAY?'':'<button class="g sm" onclick="pick(TODAY)">Today</button>')+'<button class="g sm" title="Reorder blocks" onclick="togReo()">⇅</button>'+gearBtn()+'</div><div class="pb2"><i style="width:'+pc+'%"></i></div><div class="mut cap">'+pc+'% today · '+pn+'/5 prayers · '+hm(sTot(X))+' study · '+dn+'/'+hTot()+' habits</div></div>'}
@@ -434,7 +435,7 @@ function setPanel(){return themePanel()+'<div class="card"><h2>💾 Data</h2><di
 var PINS=[['p:0','Fajr'],['p:1','Dhuhr'],['p:2','Asr'],['p:3','Maghrib'],['p:4','Isha'],['tj','Tahajjud'],['am','Morning athkar'],['pm','Evening athkar'],['fa','Fasted'],['bed','Made my bed'],['care','Body care'],['sd','Screen time ok']],pinOpen=false;
 function PN(){S.pins=(S.pins||[]).filter(function(p){return p!='wk'});return S.pins}
 function pinLabel(p){var f=PINS.filter(function(x){return x[0]==p})[0];return f?f[1]:p}
-function pinDone(key,k){var x=dd(k);if(key.indexOf('p:')==0)return !!x.p[PR[+key.slice(2)]];if(key=='tj')return !!x.t;if(key=='am')return !!x.am;if(key=='pm')return !!x.pm;if(key=='fa')return x.f===true;if(key=='bed')return !!x.b;if(key=='care')return x.c.length>0;if(key=='sd')return scOk(k);return false}
+function pinDone(key,k){var x=dd(k);if(key.indexOf('p:')==0)return !!x.p[PR[+key.slice(2)]];if(key=='tj')return !!x.t;if(key=='am')return !!x.am;if(key=='pm')return !!x.pm;if(key=='fa')return x.f===true;if(key=='bed')return !!x.b;if(key=='care')return careDone(k);if(key=='sd')return scOk(k);return false}
 function pinStk(key){var n=0,i=pinDone(key,TODAY)?0:1;while(i<3650&&pinDone(key,ago(i))){n++;i++}return n}
 function pinTap(k){if(k.indexOf('p:')==0)return togP(+k.slice(2));if(k=='tj')return togT();if(k=='am')return togAm();if(k=='pm')return togAp();if(k=='fa')return setF(true);if(k=='bed')return togB();if(k=='care')return opn('care');if(k=='sd')return opn('screen')}
 function togPin(k){var P=PN(),j=P.indexOf(k);if(j<0){P.push(k);if(k=='wk'&&S.hid)S.hid.wk=false}else P.splice(j,1);save();draw()}
@@ -454,13 +455,13 @@ function dOn(key){var v=S.dSel&&S.dSel[key];return v===undefined?!DEFOFF[key]:v}
 function togLd(){ldOpen=!ldOpen;draw()}
 function togDI(key){S.dSel=S.dSel||{};if(key=='pr'){var on=!PR.every(function(p,i){return dOn('p:'+i)});PR.forEach(function(p,i){S.dSel['p:'+i]=on})}else S.dSel[key]=!dOn(key);save();draw()}
 function dayKeys(){var a=[];PR.forEach(function(p,i){a.push('p:'+i)});['tj','am','pm','fa','bed','care','mood','study','sd'].forEach(function(x){a.push(x)});S.habits.forEach(function(h){a.push('h:'+h.id)});return a.filter(dOn)}
-function itemDone(key,k){var x=dd(k);if(key.indexOf('h:')==0){var h=S.habits.filter(function(q){return q.id==key.slice(2)})[0];return !!h&&hDone(h,k)}if(key=='mood')return !!(x.mo&&x.mo.length);if(key=='study')return sTot(x)>0;return pinDone(key,k)}
+function itemDone(key,k){var x=dd(k);if(key.indexOf('h:')==0){var h=S.habits.filter(function(q){return q.id==key.slice(2)})[0];return !!h&&hDone(h,k)}if(key=='care')return careDone(k);if(key=='mood')return !!(x.mo&&x.mo.length);if(key=='study')return sTot(x)>0;return pinDone(key,k)}
 function dayScore(k){var K=dayKeys();return K.length?K.filter(function(q){return itemDone(q,k)}).length/K.length:0}
 function leftItems(){var X=dd(D),L=[];
 PR.forEach(function(p,i){if(dOn('p:'+i)&&!X.p[p])L.push(cb('togP('+i+')','○ '+p))});
 if(dOn('tj')&&!X.t)L.push(cb('togT()','🌙 Tahajjud'));if(dOn('am')&&!X.am)L.push(cb('togAm()','☀️ Morning athkar'));if(dOn('pm')&&!X.pm)L.push(cb('togAp()','🌆 Evening athkar'));
 if(dOn('fa')&&X.f!==true)L.push(cb('setF(true)','🌙 Fasting?'));if(dOn('bed')&&!X.b)L.push(cb('togB()','🛏️ Make bed'));
-if(dOn('care')&&!X.c.length)L.push(cb("opn('care')",'🧴 Body care'));if(dOn('mood')&&!(X.mo&&X.mo.length))L.push(cb("opn('mood')",'🙂 Log mood'));
+if(dOn('care')){if(anySched())dueSteps(D).filter(function(n){return X.c.indexOf(n)<0}).forEach(function(n){L.push('<button class="g" data-n="'+esc(n)+'" onclick="togCn(this.dataset.n)">'+(CATI[CS(n).cat]||'🧴')+' '+esc(n)+'</button>')});else if(!X.c.length)L.push(cb("opn('care')",'🧴 Body care'))}if(dOn('mood')&&!(X.mo&&X.mo.length))L.push(cb("opn('mood')",'🙂 Log mood'));
 if(dOn('study')&&!sTot(X))L.push(cb("opn('study')",'📚 Study'));if(dOn('sd')&&X.sc==null)L.push(cb("opn('screen')",'📱 Screen time'));
 S.habits.forEach(function(h){if(dOn('h:'+h.id)&&!hDone(h,D))L.push(cb('togHabit('+h.id+')','🔥 '+esc(h.n)))});
 if(dOn('tasks'))S.tasks.filter(function(x){return !x.done&&(!x.due||x.due<=D)}).slice(0,6).forEach(function(x){L.push(cb('togTask('+x.id+')','✅ '+esc(x.t)+(x.due?' ('+x.due.slice(5)+')':'')))});return L}
@@ -578,6 +579,60 @@ o+='<div class="sl">Weekday and hour</div><div class="hh"><span></span>'+R.H.map
 R.G.forEach(function(r,w){o+='<span class="hl">'+DAYN[w]+'</span>'+r.map(function(v,h){var lv=v<=0?0:Math.max(1,Math.ceil(v/gm*4));return '<i class="l'+lv+'" title="'+DAYN[w]+' '+pad(h)+':00: '+hm(v)+'"></i>'}).join('')});o+='</div>';
 var L=[];ks.forEach(function(k){(dd(k).s||[]).forEach(function(y){if(!stSub||y.j==stSub)L.push({k:k,y:y})})});L.sort(function(a,b){return a.k<b.k?1:a.k>b.k?-1:(a.y.s<b.y.s?1:-1)});
 o+='<details style="margin-top:10px"><summary>All sessions ('+L.length+')</summary>'+L.slice(0,60).map(function(x){return '<div class="row"><div class="grow"><b>'+fmtDay(x.k)+'</b> <span class="mut">'+x.y.s+' – '+x.y.e+' · '+esc(x.y.j)+'</span></div><span class="pill">'+hm(mins(x.y.s,x.y.e))+'</span></div>'}).join('')+'</details></div>';return o}
+/* care schedule and products */
+var CATI={skin:'🧴',hair:'💆',body:'🛁','':''},prF=null,prX=null;
+function CS(n){return (S.cs&&S.cs[n])||{cat:'',t:'any',f:'opt',d:[],k:7}}
+function lastDone(n,k){var i,d,x;for(i=1;i<=400;i++){d=ago(i,k);x=S.days[d];if(x&&x.c&&x.c.indexOf(n)>=0)return d}return null}
+function isDue(n,k){var c=CS(n);if(c.f=='daily')return true;if(c.f=='days')return (c.d||[]).indexOf(wdi(k))>=0;if(c.f=='every'){var l=lastDone(n,k);return !l||dif(l,k)>=(c.k||7)}return false}
+function dueSteps(k){return S.care.filter(function(n){return isDue(n,k)})}
+function anySched(){return S.care.some(function(n){return CS(n).f!='opt'})}
+function careDone(k){var x=dd(k);if(!anySched())return x.c.length>0;var d=dueSteps(k);return d.length?d.every(function(n){return x.c.indexOf(n)>=0}):true}
+function togCn(n){var x=day(),j=x.c.indexOf(n);if(j<0)x.c.push(n);else x.c.splice(j,1);save();draw()}
+function opt(a,sel){return a.map(function(x){return '<option value="'+x[0]+'"'+(x[0]==sel?' selected':'')+'>'+x[1]+'</option>'}).join('')}
+function setCs(el){S.cs=S.cs||{};var n=el.dataset.n,c=S.cs[n]=Object.assign({cat:'',t:'any',f:'opt',d:[],k:7},S.cs[n]||{}),f=el.dataset.f,v=el.value;if(f=='k'){var q=parseInt(v);c.k=q>0?q:7}else c[f]=v;save();draw()}
+function togCsDay(n,i){S.cs=S.cs||{};var c=S.cs[n]=Object.assign({cat:'',t:'any',f:'opt',d:[],k:7},S.cs[n]||{}),j=c.d.indexOf(+i);if(j<0)c.d.push(+i);else c.d.splice(j,1);save();draw()}
+function careEditor(){var o='<div class="mut" style="margin-bottom:8px">Set when each step is due. “As needed” steps are never marked as due.</div>';
+o+=S.care.map(function(n,i){var c=CS(n),en=esc(n);return '<div class="exc"><div class="row" style="padding:0 0 6px"><input type="text" value="'+en+'" onchange="renC('+i+',this.value)"><button class="x" onclick="delC('+i+')">✕</button></div><div class="exf"><select data-n="'+en+'" data-f="cat" onchange="setCs(this)">'+opt([['','No category'],['skin','🧴 Skin'],['hair','💆 Hair'],['body','🛁 Body']],c.cat)+'</select><select data-n="'+en+'" data-f="t" onchange="setCs(this)">'+opt([['any','Anytime'],['am','☀️ Morning'],['pm','🌙 Evening']],c.t)+'</select></div><div class="exf" style="margin-top:6px"><select data-n="'+en+'" data-f="f" onchange="setCs(this)">'+opt([['opt','As needed'],['daily','Every day'],['days','On certain days'],['every','Every N days']],c.f)+'</select>'+(c.f=='every'?'<input type="text" inputmode="numeric" value="'+(c.k||7)+'" data-n="'+en+'" data-f="k" onchange="setCs(this)" style="max-width:70px;text-align:center"><span class="mut" style="align-self:center">days</span>':'')+'</div>'+(c.f=='days'?'<div class="chips" style="margin-top:6px">'+DAYN.map(function(d,j){return '<button class="'+((c.d||[]).indexOf(j)>=0?'on':'')+'" data-n="'+en+'" data-i="'+j+'" onclick="togCsDay(this.dataset.n,this.dataset.i)">'+d+'</button>'}).join('')+'</div>':'')+'</div>'}).join('');
+o+='<div class="exf" style="margin-top:10px"><input id="ct" type="text" placeholder="New step (e.g. Hair mask)"><button class="g sm" onclick="addC()">Add</button></div><div class="sl">This week</div>';
+var wk=wkeys(D);o+=DAYN.map(function(d,j){return '<div class="row"><b style="width:38px">'+d+'</b><div class="grow mut">'+(S.care.filter(function(n){return isDue(n,wk[j])}).map(esc).join(' · ')||'–')+'</div></div>'}).join('');return o}
+function careBlock(){var X=dd(D),o='<div class="card"><h2>🧴 Body care <button class="g sm" style="float:right;padding:4px 10px;font-size:12px" onclick="event.stopPropagation();togEdit()">'+(editC?'Done':'Routine')+'</button></h2>';
+if(editC)return o+careEditor()+'</div>';
+var cn=function(n){var on=X.c.indexOf(n)>=0;return '<button class="'+(on?'on':'')+'" data-n="'+esc(n)+'" onclick="togCn(this.dataset.n)">'+(CATI[CS(n).cat]||'')+' '+esc(n)+'</button>'},extra=X.c.filter(function(n){return S.care.indexOf(n)<0});
+if(!anySched()){o+='<div class="chips">'+S.care.concat(extra).map(cn).join('')+'</div><div class="mut" style="margin-top:8px">Tap Routine to schedule steps, for example “Hair mask every Sunday”.</div>'}
+else{var due=dueSteps(D);[['am','☀️ Morning'],['pm','🌙 Evening'],['any','Anytime']].forEach(function(g){var L=due.filter(function(n){return CS(n).t==g[0]});if(L.length)o+='<div class="sl">'+g[1]+'</div><div class="chips">'+L.map(cn).join('')+'</div>'});
+if(!due.length)o+='<div class="mut">Nothing scheduled for this day.</div>';var rest=S.care.filter(function(n){return due.indexOf(n)<0}).concat(extra);if(rest.length)o+='<details style="margin-top:10px"'+(extra.length?' open':'')+'><summary>Other steps ('+rest.length+')</summary><div class="chips" style="margin-top:8px">'+rest.map(cn).join('')+'</div></details>'}
+return o+'</div>'}
+function careSum(ks,cc,n){var names=S.care.concat(Object.keys(cc).filter(function(x){return S.care.indexOf(x)<0})),o='<div class="card"><h2>🧴 Body care</h2>';
+if(!Object.keys(cc).length&&!anySched())return o+'<div class="mut">Nothing logged yet.</div></div>';
+o+=names.map(function(nm){var c=CS(nm),done=cc[nm]||0,due=c.f=='opt'?0:ks.filter(function(k){return isDue(nm,k)}).length,pct=due?Math.min(100,Math.round(done/due*100)):null,last=lastDone(nm,ago(-1));if(!done&&!due)return '';return mbar(done,due||n,(CATI[c.cat]||'')+' '+esc(nm),due?done+' of '+due+' due · '+pct+'%':done+' days')}).join('');
+return o+'</div>'}
+/* products */
+function PRS(){return S.pr||(S.pr=[])}
+function cur(){return S.cur||'TND'}
+function spendIn(pre){return PRS().filter(function(p){return String(p.bd).indexOf(pre)==0}).reduce(function(t,p){return t+(+p.pr||0)},0)}
+function usesOf(p){var lk=p.lk||[],b=p.fin||TODAY,d=p.bd,n=0,g=0;if(!lk.length||!d||d>b)return null;while(d<=b&&g<4000){var x=S.days[d];if(x&&x.c&&lk.some(function(q){return x.c.indexOf(q)>=0}))n++;d=ago(-1,d);g++}return n}
+function newPr(){prF={id:null,n:'',pr:'',bd:TODAY,cat:'skin',lk:[],st:'',nt:'',fin:''};draw()}
+function editPr(id){var p=PRS().filter(function(q){return q.id==id})[0];if(!p)return;prF=JSON.parse(JSON.stringify(p));prF.lk=prF.lk||[];draw()}
+function setPf(el){if(prF)prF[el.dataset.f]=el.value}
+function togPfLk(n){var a=prF.lk,j=a.indexOf(n);if(j<0)a.push(n);else a.splice(j,1);draw()}
+function savePr(){if(!prF||!prF.n)return;var p=num(prF.pr);prF.pr=isNaN(p)?0:p;if(!/^\d{4}-\d{2}-\d{2}$/.test(prF.bd))prF.bd=TODAY;if(prF.id)S.pr=PRS().map(function(q){return q.id==prF.id?prF:q});else{prF.id=nid();PRS().push(prF)}prF=null;save();draw()}
+function cancelPr(){prF=null;draw()}
+function delPr(id){S.pr=PRS().filter(function(q){return q.id!=id});prX=null;save();draw()}
+function finPr(id,on){PRS().forEach(function(p){if(p.id==id)p.fin=on?TODAY:''});save();draw()}
+function togPrX(id){prX=prX==id?null:id;draw()}
+function prRow(p){var u=usesOf(p),op=prX==p.id,own=dif(p.bd,p.fin||TODAY);return '<div class="wkc"><div class="row" style="padding:0"><div class="grow" data-id="'+p.id+'" onclick="togPrX(this.dataset.id)" style="cursor:pointer"><b>'+(CATI[p.cat]||'')+' '+esc(p.n)+'</b><div class="mut">'+fmt(+p.pr||0)+' '+cur()+' · bought '+fmtDay(p.bd)+(p.st?' · '+esc(p.st):'')+'</div><div class="mut">'+(p.fin?'Finished after '+own+' days':'Owned '+own+' days')+(u!==null?' · '+u+' uses'+(u&&p.pr?' · '+fmt(p.pr/u)+' '+cur()+' per use':''):'')+'</div></div><span class="mut">'+(op?'▴':'▾')+'</span></div>'+(op?'<div class="add" style="margin:8px 0 0"><button class="g sm" data-id="'+p.id+'" onclick="editPr(this.dataset.id)">Edit</button><button class="g sm" data-id="'+p.id+'" onclick="finPr(this.dataset.id,'+(p.fin?'0':'1')+')">'+(p.fin?'Reopen':'Mark as finished')+'</button><button class="g sm" data-id="'+p.id+'" onclick="delPr(this.dataset.id)">Delete</button></div>':'')+(op&&p.nt?'<div class="mut" style="margin-top:6px">'+esc(p.nt)+'</div>':'')+'</div>'}
+function prForm(){var f=prF;return '<div class="exc"><div class="sl" style="margin-top:0">'+(f.id?'Edit product':'New product')+'</div><input type="text" value="'+esc(f.n)+'" placeholder="Product name" data-f="n" oninput="setPf(this)"><div class="exf" style="margin-top:8px"><input type="text" inputmode="decimal" value="'+(f.pr===''?'':f.pr)+'" placeholder="Price ('+cur()+')" data-f="pr" oninput="setPf(this)"><label>Bought on<input type="date" value="'+f.bd+'" data-f="bd" onchange="setPf(this)"></label></div><div class="exf" style="margin-top:8px"><select data-f="cat" onchange="setPf(this)">'+opt([['skin','🧴 Skin'],['hair','💆 Hair'],['body','🛁 Body'],['','Other']],f.cat)+'</select><input type="text" value="'+esc(f.st||'')+'" placeholder="Store (optional)" data-f="st" oninput="setPf(this)"></div><div class="sl">Used in these steps (for cost per use)</div><div class="chips">'+S.care.map(function(n){var on=f.lk.indexOf(n)>=0;return '<button class="'+(on?'on':'')+'" data-n="'+esc(n)+'" onclick="togPfLk(this.dataset.n)">'+(on?'✓ ':'')+esc(n)+'</button>'}).join('')+'</div><input type="text" style="margin-top:8px" value="'+esc(f.nt||'')+'" placeholder="Notes (optional)" data-f="nt" oninput="setPf(this)"><div class="add" style="margin:10px 0 0"><button onclick="savePr()">Save</button><button class="g" onclick="cancelPr()">Cancel</button></div></div>'}
+function prodBlock(){var P=PRS(),act=P.filter(function(p){return !p.fin}),fin=P.filter(function(p){return p.fin}),srt=function(a){return a.slice().sort(function(x,y){return x.bd<y.bd?1:-1})};
+return '<div class="card"><h2>🛍️ Products</h2><div class="kp"><div><b>'+fmt(spendIn(TODAY.slice(0,7)))+' '+cur()+'</b><span>bought this month</span></div><div><b>'+fmt(spendIn(TODAY.slice(0,4)))+' '+cur()+'</b><span>bought this year</span></div></div>'+(act.length?'<div class="sl">In use</div>'+srt(act).map(prRow).join(''):'<div class="mut" style="margin-top:8px">No products yet.</div>')+(fin.length?'<details style="margin-top:10px"><summary>Finished ('+fin.length+')</summary>'+srt(fin).map(prRow).join('')+'</details>':'')+(prF?prForm():'<div class="add2"><button class="g" onclick="newPr()">+ Add a product</button></div>')+'</div>'}
+function prodSum(ks){var P=PRS();if(!P.length)return '';var a=ks[0],b=ks[ks.length-1],inP=P.filter(function(p){return p.bd>=a&&p.bd<=b}),tot=inP.reduce(function(t,p){return t+(+p.pr||0)},0),i,ms=[],now=new Date();
+for(i=5;i>=0;i--)ms.push(iso(new Date(now.getFullYear(),now.getMonth()-i,1,12)).slice(0,7));var vs=ms.map(spendIn),mx=Math.max.apply(null,vs)||1;
+var o='<div class="card"><h2>🛍️ Products</h2><div class="kp"><div><b>'+fmt(tot)+' '+cur()+'</b><span>bought this period</span></div><div><b>'+inP.length+'</b><span>products bought</span></div></div><div class="sl">Spending, last 6 months</div><div class="bars tall">'+vs.map(function(v,j){return '<i style="height:'+Math.max(4,v/mx*100)+'%" title="'+ms[j]+': '+fmt(v)+' '+cur()+'"></i>'}).join('')+'</div><div class="wl">'+ms.map(function(m){return '<span>'+MON[parseInt(m.slice(5))-1]+'</span>'}).join('')+'</div>';
+var cats={},ct=0;P.forEach(function(p){var c=p.cat||'other';cats[c]=(cats[c]||0)+(+p.pr||0);ct+=(+p.pr||0)});var names={skin:'🧴 Skin',hair:'💆 Hair',body:'🛁 Body',other:'Other'};
+if(ct)o+='<div class="sl">All-time spending by category</div>'+Object.keys(cats).sort(function(x,y){return cats[y]-cats[x]}).map(function(c){return mbar(cats[c],ct,names[c]||c,fmt(cats[c])+' '+cur())}).join('');
+var fn=P.filter(function(p){return p.fin});if(fn.length)o+='<div class="mut" style="margin-top:8px">Average product lasts '+Math.round(fn.reduce(function(t,p){return t+dif(p.bd,p.fin)},0)/fn.length)+' days (from '+fn.length+' finished).</div>';
+var cu=P.map(function(p){var u=usesOf(p);return u?{p:p,c:p.pr/u,u:u}:null}).filter(Boolean).sort(function(x,y){return y.c-x.c}).slice(0,5);
+if(cu.length)o+='<div class="sl">Cost per use</div>'+cu.map(function(x){return '<div class="row"><div class="grow">'+esc(x.p.n)+'</div><span class="mut">'+x.u+' uses</span><b>'+fmt(x.c)+' '+cur()+'</b></div>'}).join('');
+return o+'</div>'}
 /* offline storage */
 var DB=null,UID=null,ready=false;
 function setStat(){var d=S.lb?Math.floor((Date.now()-S.lb)/864e5):null;STT='\ud83d\udcbe Saved on this device \u00b7 '+(d===null?'never backed up \u26a0\ufe0f':d===0?'backed up today':'backed up '+d+'d ago'+(d>=7?' \u26a0\ufe0f':''));var e=$('sy');if(e)e.textContent=STT}
