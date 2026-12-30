@@ -114,6 +114,15 @@ details summary{cursor:pointer;font-weight:600;font-size:14px}
 .mdd{padding:4px 0 10px}.wl{display:flex;gap:5px;font-size:11px;color:var(--mut)}.wl span{flex:1;text-align:center}
 .hh{display:grid;grid-template-columns:30px repeat(24,1fr);gap:2px;align-items:center}.hh i{height:13px;border-radius:3px;background:var(--ac2)}.hh .hl{font-size:9px;color:var(--mut);text-align:center;overflow:visible;white-space:nowrap}
 .hh i.l1{background:color-mix(in srgb,var(--g1) 30%,var(--ac2))}.hh i.l2{background:color-mix(in srgb,var(--g1) 55%,var(--ac2))}.hh i.l3{background:color-mix(in srgb,var(--g1) 78%,var(--ac2))}.hh i.l4{background:var(--g1)}
+.dash{display:flex;align-items:center;gap:16px}.rg{width:112px;flex:none}.rg svg{width:100%;height:auto}.dtx b{display:block;font-size:20px;margin:2px 0 4px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.tile{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 4px;border-radius:16px;background:var(--card);color:var(--tx);border:1px solid var(--bd);font-weight:500}
+.tile i{font-style:normal;font-size:20px}.tile b{font-size:19px}.tile span{font-size:11px;color:var(--mut)}.tile.ok{background:var(--ac2);border-color:transparent}
+.csec{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 2px}
+.ck{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;color:var(--tx);border:0;border-bottom:1px solid var(--bd);border-radius:0;padding:12px 2px;font-size:16px;font-weight:500}
+.ck .cc2{width:28px;height:28px;border-radius:50%;border:2px solid var(--g1);display:grid;place-items:center;color:#fff;font-size:15px;flex:none}
+.ck.on .cc2{background:linear-gradient(135deg,var(--g1),var(--g2));border-color:transparent}.ck.on .ct{color:var(--mut)}
+.ck .ct{flex:1;min-width:0;overflow-wrap:anywhere}.ck .cx{font-size:12px;color:var(--mut);max-width:40%;text-align:right}.ck.op .cx::after{content:' ›'}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#6d5ef0">
@@ -265,7 +274,7 @@ var B={},reo=false,NM={prod:'Products',lgoals:'Goals & actions',screen:'Screen t
 function togReo(){reo=!reo;draw()}
 function mv(k,d){var ks=S.order.filter(function(x){return TB[x]==TB[k]}),i=ks.indexOf(k),j=i+d;if(j<0||j>=ks.length)return;var p=S.order.indexOf(k),q=S.order.indexOf(ks[j]),t=S.order[p];S.order[p]=S.order[q];S.order[q]=t;save();draw()}
 function blocks(t){ensureOrder();B.nums=trackBlock2();B.mus=musBlock();B.mood=moodBlock();B.cyc=cycBlock();B.todo=todoBlock();B.goals=goalsBlock();B.sched=schedBlock();B.habits=habitsBlock();B.lgoals=lgBlock();B.screen=screenBlock();B.care=careBlock();B.prod=prodBlock();
-var ks=S.order.filter(function(k){return TB[k]==t});
+var ks=S.order.filter(function(k){return TB[k]==t&&!(t=='today'&&k=='todo')});
 if(reo)return '<div class="card"><h2>Reorder blocks</h2>'+ks.map(function(k,i){return '<div class="row"><div class="grow">'+NM[k]+'</div><button class="g sm" data-k="'+k+'" onclick="hideB(this.dataset.k)">'+(S.hid&&S.hid[k]?'Show':'Hide')+'</button><button class="g sm" '+(i?'':'disabled')+' data-k="'+k+'" onclick="mv(this.dataset.k,-1)">↑</button><button class="g sm" '+(i==ks.length-1?'disabled':'')+' data-k="'+k+'" onclick="mv(this.dataset.k,1)">↓</button></div>'}).join('')+'<div class="add"><button onclick="togReo()">Done</button></div></div>';
 return ks.filter(function(k){return !(S.hid&&S.hid[k])}).map(wrapB).join('')}
 /* edit care + summary */
@@ -316,7 +325,7 @@ h+=dayHead(pc,pn,dn,X)+(thOpen?setPanel():'');dayView();
 B.habits='<div class="card"><h2>Habits</h2>'+(S.habits.map(function(x){return habitRow(x,true)}).join('')||'<div class="mut">No habits yet.</div>')+'<div class="add"><input id="ht" type="text" placeholder="New habit"><select id="hr">'+hrOpts()+'</select><input id="hv" type="text" inputmode="decimal" placeholder="Target (if needed)" style="width:140px"><button onclick="addHabit()">Add</button></div></div>';
 B.tasks='<div class="card"><h2>Tasks</h2>'+(S.tasks.slice().sort(function(a,b){return a.done-b.done||((a.due||'9')<(b.due||'9')?-1:1)}).map(taskRow).join('')||'<div class="mut">No tasks yet.</div>')+'<div class="add"><input id="tt" type="text" placeholder="New task"><input id="td" type="date"><button onclick="addTask()">Add</button>'+(S.tasks.some(function(x){return x.done})?'<button class="g" onclick="clrT()">Clear done</button>':'')+'</div></div>';
 B.nums='<div class="card"><h2>Today’s numbers</h2>'+(S.trackers.map(function(t){return '<div class="row"><span>'+esc(t.e)+'</span><div class="grow">'+esc(t.n)+'</div><b>'+fmt(dayVal(t,D))+'</b><span class="mut">'+esc(t.u)+'</span></div>'}).join('')||'<div class="mut">No trackers yet.</div>')+'</div>';
-h+=blocks(tab);}
+h+=(tab=='today'&&!reo?todayTop():'')+blocks(tab);}
 if(tab=='tasks'){
 h+='<h1>Tasks</h1><div class="sub">Things to get done</div><div class="card"><div class="add" style="margin:0 0 8px"><input id="tt" type="text" placeholder="New task"><input id="td" type="date"><button onclick="addTask()">Add</button></div>'+
 (S.tasks.slice().sort(function(a,b){return a.done-b.done||(a.due||'9')<(b.due||'9')?-1:1}).map(taskRow).join('')||'<div class="mut">No tasks yet.</div>')+'</div>';
@@ -429,7 +438,7 @@ return h+(L.length?'<ul style="margin:10px 0 0;padding-left:18px">'+L.map(functi
 var STT='',TB={prod:'body',lgoals:'plan',screen:'body',todo:'today',mus:'today',study:'today',habits:'today',mood:'body',care:'body',bed:'today',cyc:'body',nums:'body',sched:'plan',goals:'plan',tasks:'plan'};
 function gearBtn(){return '<button class="g sm" title="Settings" onclick="togTheme()">⚙</button>'}
 function dayHead(pc,pn,dn,X){var d=new Date(D+'T12:00:00'),lab=d.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
-return '<div class="dh"><div class="dn2"><button class="g sm" onclick="shift(-1)">‹</button><label class="dl"><b>'+lab+(D==TODAY?'':' · past day')+'</b><span class="mut">'+esc(hij(D))+'</span><input type="date" max="'+TODAY+'" value="'+D+'" onchange="if(this.value)pick(this.value)"></label><button class="g sm" onclick="shift(1)">›</button>'+(D==TODAY?'':'<button class="g sm" onclick="pick(TODAY)">Today</button>')+'<button class="g sm" title="Reorder blocks" onclick="togReo()">⇅</button>'+gearBtn()+'</div><div class="pb2"><i style="width:'+pc+'%"></i></div><div class="mut cap">'+pc+'% today · '+pn+'/5 prayers · '+hm(sTot(X))+' study · '+dn+'/'+hTot()+' habits</div></div>'}
+return '<div class="dh"><div class="dn2"><button class="g sm" onclick="shift(-1)">‹</button><label class="dl"><b>'+lab+(D==TODAY?'':' · past day')+'</b><span class="mut">'+esc(hij(D))+'</span><input type="date" max="'+TODAY+'" value="'+D+'" onchange="if(this.value)pick(this.value)"></label><button class="g sm" onclick="shift(1)">›</button>'+(D==TODAY?'':'<button class="g sm" onclick="pick(TODAY)">Today</button>')+'<button class="g sm" title="Reorder blocks" onclick="togReo()">⇅</button>'+gearBtn()+'</div>'+(tab=='today'?'':'<div class="pb2"><i style="width:'+pc+'%"></i></div><div class="mut cap">'+pc+'% today · '+pn+'/5 prayers · '+hm(sTot(X))+' study · '+dn+'/'+hTot()+' habits</div>')+'</div>'}
 function setPanel(){return themePanel()+'<div class="card"><h2>💾 Data</h2><div class="mut" style="margin-bottom:8px"><span id="sy">'+esc(STT)+'</span></div><div class="add" style="margin:0"><button class="g" onclick="backup()">Backup</button><label class="sm">Restore<input type="file" accept=".json" hidden onchange="restore(this.files[0])"></label></div></div>'}
 /* pinned habits */
 var PINS=[['p:0','Fajr'],['p:1','Dhuhr'],['p:2','Asr'],['p:3','Maghrib'],['p:4','Isha'],['tj','Tahajjud'],['am','Morning athkar'],['pm','Evening athkar'],['fa','Fasted'],['bed','Made my bed'],['care','Body care'],['sd','Screen time ok']],pinOpen=false;
@@ -644,6 +653,44 @@ var fn=P.filter(function(p){return p.fin});if(fn.length)o+='<div class="mut" sty
 var cu=P.map(function(p){var u=usesOf(p);return u?{p:p,c:p.pr/u,u:u}:null}).filter(Boolean).sort(function(x,y){return y.c-x.c}).slice(0,5);
 if(cu.length)o+='<div class="sl">Cost per use</div>'+cu.map(function(x){return '<div class="row"><div class="grow">'+esc(x.p.n)+'</div><span class="mut">'+x.u+' uses</span><b>'+fmt(x.c)+' '+cur()+'</b></div>'}).join('');
 return o+'</div>'}
+/* today dashboard */
+var tlOpen=false,TLO=[['pr','Prayers'],['at','Athkar'],['bed','Bed'],['st','Study'],['mood','Mood'],['care','Body care'],['water','Water'],['sd','Screen time']];
+function TL(){return S.tl||['pr','at','bed','st','mood','care']}
+function togTl(){tlOpen=!tlOpen;draw()}
+function togTile(k){var a=TL().slice(),j=a.indexOf(k);if(j<0)a.push(k);else a.splice(j,1);S.tl=a;save();draw()}
+function ringSvg(pc){return '<svg viewBox="0 0 36 36"><defs><linearGradient id="rgd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset="1" style="stop-color:var(--g2)"/></linearGradient></defs><circle cx="18" cy="18" r="15.9" fill="none" stroke="var(--ac2)" stroke-width="3.2"/><circle cx="18" cy="18" r="15.9" fill="none" stroke="url(#rgd)" stroke-width="3.2" stroke-linecap="round" pathLength="100" stroke-dasharray="'+pc+' 100" transform="rotate(-90 18 18)"/><text x="18" y="20.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="currentColor">'+pc+'%</text></svg>'}
+function tileGo(k){if(k=='pr'||k=='at')return opn('mus');if(k=='bed')return togB();if(k=='st')return opn('study');if(k=='mood')return opn('mood');if(k=='care')return opn('care');if(k=='water')return opn('nums');if(k=='sd')return opn('screen')}
+function tileHtml(k){var X=dd(D),mo=X.mo||[],v='–',l='',ic='',ok=false,w;
+if(k=='pr'){var n=PR.filter(function(p){return X.p[p]}).length;ic='🕌';v=n+'/5';l='Prayers';ok=n==5}
+else if(k=='at'){var a=(X.am?1:0)+(X.pm?1:0);ic='🌅';v=a+'/2';l='Athkar';ok=a==2}
+else if(k=='bed'){ic='🛏️';v=X.b?'✓':'–';l='Bed';ok=!!X.b}
+else if(k=='st'){var m=sTot(X);ic='📚';v=m?hm(m):'–';l='Study';ok=m>0}
+else if(k=='mood'){ic='🙂';var f=mo.length?moodItems().filter(function(i){return i.l==mo[0]})[0]:null;v=f?f.e:'–';l='Mood';ok=mo.length>0}
+else if(k=='care'){ic='🧴';if(anySched()){var d=dueSteps(D);v=d.filter(function(n){return X.c.indexOf(n)>=0}).length+'/'+d.length}else v=X.c.length||'–';l='Care';ok=careDone(D)&&(X.c.length>0||anySched())}
+else if(k=='water'){w=S.trackers.filter(function(t){return /water/i.test(t.n)})[0];ic='💧';v=w&&dayVal(w,D)!==null?fmt(dayVal(w,D)):'–';l=w?w.u||'Water':'Water';ok=false}
+else if(k=='sd'){ic='📱';v=X.sc==null?'–':fmtT({f:'time'},X.sc);l='Screen';ok=scOk(D)}
+return '<button class="tile'+(ok?' ok':'')+'" data-k="'+k+'" onclick="tileGo(this.dataset.k)"><i>'+ic+'</i><b>'+v+'</b><span>'+l+'</span></button>'}
+function ldPicker(){var opts=DIL.map(function(d){return [d[0],d[1],d[0]=='pr'?PR.every(function(p,i){return dOn('p:'+i)}):dOn(d[0])]}).concat(S.habits.map(function(h){return ['h:'+h.id,'🔥 '+h.n,dOn('h:'+h.id)]}));return '<div class="mut" style="margin-bottom:8px">Pick what appears in your checklist. These items also count toward your daily %.</div><div class="chips">'+opts.map(function(p){return '<button class="'+(p[2]?'on':'')+'" data-k="'+p[0]+'" onclick="togDI(this.dataset.k)">'+(p[2]?'✓ ':'')+esc(p[1])+'</button>'}).join('')+'</div>'}
+function ckRows(){var X=dd(D),mo=X.mo||[],R=[];
+PR.forEach(function(p,i){if(dOn('p:'+i))R.push({s:'Prayers',k:'p:'+i,l:p,on:!!X.p[p]})});
+if(dOn('tj'))R.push({s:'Prayers',k:'tj',l:'Tahajjud',on:!!X.t});
+if(dOn('am'))R.push({s:'Athkar & faith',k:'am',l:'☀️ Morning athkar',on:!!X.am});if(dOn('pm'))R.push({s:'Athkar & faith',k:'pm',l:'🌆 Evening athkar',on:!!X.pm});if(dOn('fa'))R.push({s:'Athkar & faith',k:'fa',l:'🌙 Fasting',on:X.f===true});
+if(dOn('bed')){var bs=stk(function(k){return dd(k).b});R.push({s:'Routine',k:'bed',l:'🛏️ Made my bed',on:!!X.b,x:bs?'🔥 '+bs:''})}
+if(dOn('care')){if(anySched())dueSteps(D).forEach(function(n){R.push({s:'Routine',k:'cn:'+n,l:(CATI[CS(n).cat]||'🧴')+' '+n,on:X.c.indexOf(n)>=0})});else R.push({s:'Routine',k:'care',l:'🧴 Body care',on:X.c.length>0,op:true})}
+S.habits.forEach(function(h){if(dOn('h:'+h.id)){var st=streak(h);R.push({s:'Habits',k:'h:'+h.id,l:h.n,on:hDone(h,D),x:st?'🔥 '+st:''})}});
+if(dOn('tasks'))S.tasks.filter(function(x){return !x.done&&(!x.due||x.due<=D)}).slice(0,8).forEach(function(x){R.push({s:'Tasks',k:'tk:'+x.id,l:x.t,on:false,x:x.due?x.due.slice(5):''})});
+if(dOn('mood'))R.push({s:'Other',k:'mood',l:'🙂 Log your mood',on:mo.length>0,op:true,x:mo.join(', ')});
+if(dOn('study'))R.push({s:'Other',k:'study',l:'📚 Study',on:sTot(X)>0,op:true,x:sTot(X)?hm(sTot(X)):''});
+if(dOn('sd'))R.push({s:'Other',k:'sd',l:'📱 Screen time',on:scOk(D),op:true,x:X.sc==null?'':fmtT({f:'time'},X.sc)});
+if(dOn('prod')&&D==TODAY)prGroups().forEach(function(g){var e=prEst(g);if(e&&e.left<=7)R.push({s:'Other',k:'rp:'+g.gid,l:'🛍️ Reorder '+g.items[0].n,on:false,op:true})});
+return R}
+function tick(k){if(k.indexOf('p:')==0)return togP(+k.slice(2));if(k.indexOf('cn:')==0)return togCn(k.slice(3));if(k.indexOf('h:')==0)return togHabit(+k.slice(2));if(k.indexOf('tk:')==0)return togTask(+k.slice(3));if(k.indexOf('rp:')==0)return prOpen(k.slice(3));
+if(k=='tj')return togT();if(k=='am')return togAm();if(k=='pm')return togAp();if(k=='bed')return togB();if(k=='fa')return setF(true);if(k=='care')return opn('care');if(k=='mood')return opn('mood');if(k=='study')return opn('study');if(k=='sd')return opn('screen')}
+function checkBlock(){var o='<div class="card"><h2>Checklist <button class="g sm" style="float:right;padding:4px 10px;font-size:12px" onclick="togLd()">'+(ldOpen?'Done':'Choose')+'</button></h2>';if(ldOpen)return o+ldPicker()+'</div>';
+var R=ckRows(),ord=['Prayers','Athkar & faith','Routine','Habits','Tasks','Other'];if(!R.length)return o+'<div class="mut">Nothing selected. Tap Choose to pick what you want here.</div></div>';
+ord.forEach(function(sec){var L=R.filter(function(r){return r.s==sec});if(!L.length)return;o+='<div class="csec">'+sec+'</div>'+L.map(function(r){return '<button class="ck'+(r.on?' on':'')+(r.op?' op':'')+'" data-k="'+esc(r.k)+'" onclick="tick(this.dataset.k)"><span class="cc2">'+(r.on?'✓':'')+'</span><span class="ct">'+esc(r.l)+'</span><span class="cx">'+esc(r.x||'')+'</span></button>'}).join('')});return o+'</div>'}
+function todayTop(){var K=dayKeys(),dn=K.filter(function(q){return itemDone(q,D)}).length,pc=K.length?Math.round(dn/K.length*100):0;
+return '<div class="card dash"><div class="rg">'+ringSvg(pc)+'</div><div class="dtx"><div class="mut">'+(D==TODAY?'Today':'This day')+'</div><b>'+dn+' of '+K.length+' done</b><div class="mut" style="margin-bottom:8px">'+(K.length&&dn==K.length?'All done 🎉':(K.length-dn)+' left')+'</div><button class="g sm" onclick="togTl()">'+(tlOpen?'Done':'Edit tiles')+'</button></div></div>'+(tlOpen?'<div class="card"><div class="mut" style="margin-bottom:8px">Choose the tiles to show.</div><div class="chips">'+TLO.map(function(t){var on=TL().indexOf(t[0])>=0;return '<button class="'+(on?'on':'')+'" data-k="'+t[0]+'" onclick="togTile(this.dataset.k)">'+(on?'✓ ':'')+t[1]+'</button>'}).join('')+'</div></div>':'<div class="tiles">'+TL().map(tileHtml).join('')+'</div>')+checkBlock()+'<div class="csec" style="margin-top:16px">Details</div>'}
 /* offline storage */
 var DB=null,UID=null,ready=false;
 function setStat(){var d=S.lb?Math.floor((Date.now()-S.lb)/864e5):null;STT='\ud83d\udcbe Saved on this device \u00b7 '+(d===null?'never backed up \u26a0\ufe0f':d===0?'backed up today':'backed up '+d+'d ago'+(d>=7?' \u26a0\ufe0f':''));var e=$('sy');if(e)e.textContent=STT}
