@@ -123,6 +123,9 @@ details summary{cursor:pointer;font-weight:600;font-size:14px}
 .ck .cc2{width:28px;height:28px;border-radius:50%;border:2px solid var(--g1);display:grid;place-items:center;color:#fff;font-size:15px;flex:none}
 .ck.on .cc2{background:linear-gradient(135deg,var(--g1),var(--g2));border-color:transparent}.ck.on .ct{color:var(--mut)}
 .ck .ct{flex:1;min-width:0;overflow-wrap:anywhere}.ck .cx{font-size:12px;color:var(--mut);max-width:40%;text-align:right}.ck.op .cx::after{content:' ›'}
+.wd{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:16px;padding:12px 14px;margin-bottom:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:16px}
+.wd.on{background:var(--ac2);border-color:transparent}.wd small{display:block;color:var(--mut);font-weight:400;font-size:12px;margin-top:2px}
+.wd .cc2{width:28px;height:28px;border-radius:50%;border:2px solid var(--g1);display:grid;place-items:center;color:#fff;font-size:15px;flex:none}.wd.on .cc2{background:linear-gradient(135deg,var(--g1),var(--g2));border-color:transparent}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#6d5ef0">
@@ -653,6 +656,10 @@ var fn=P.filter(function(p){return p.fin});if(fn.length)o+='<div class="mut" sty
 var cu=P.map(function(p){var u=usesOf(p);return u?{p:p,c:p.pr/u,u:u}:null}).filter(Boolean).sort(function(x,y){return y.c-x.c}).slice(0,5);
 if(cu.length)o+='<div class="sl">Cost per use</div>'+cu.map(function(x){return '<div class="row"><div class="grow">'+esc(x.p.n)+'</div><span class="mut">'+x.u+' uses</span><b>'+fmt(x.c)+' '+cur()+'</b></div>'}).join('');
 return o+'</div>'}
+/* wudu */
+function togWudu(){var w=S.wd||(S.wd={on:false,at:0});if(w.on){w.on=false}else{w.on=true;w.at=Date.now()}save();draw()}
+function wuduBar(){var w=S.wd||{on:false},t='';if(w.on&&w.at){var d=new Date(w.at),hh=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),m=Math.floor((Date.now()-w.at)/60000);t='since '+(iso(d)==TODAY?'':fmtDay(iso(d))+' ')+hh+' · '+(m>=60?Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m':m+' min')}
+return '<button class="wd'+(w.on?' on':'')+'" onclick="togWudu()"><span class="cc2">'+(w.on?'✓':'')+'</span><span><b>💧 '+(w.on?'Wudu is valid':'No wudu')+'</b><small>'+(w.on?t+' · tap when it breaks':'Tap after you make wudu')+'</small></span></button>'}
 /* today dashboard */
 var tlOpen=false,TLO=[['pr','Prayers'],['at','Athkar'],['bed','Bed'],['st','Study'],['mood','Mood'],['care','Body care'],['water','Water'],['sd','Screen time']];
 function TL(){return S.tl||['pr','at','bed','st','mood','care']}
@@ -690,7 +697,7 @@ function checkBlock(){var o='<div class="card"><h2>Checklist <button class="g sm
 var R=ckRows(),ord=['Prayers','Athkar & faith','Routine','Habits','Tasks','Other'];if(!R.length)return o+'<div class="mut">Nothing selected. Tap Choose to pick what you want here.</div></div>';
 ord.forEach(function(sec){var L=R.filter(function(r){return r.s==sec});if(!L.length)return;o+='<div class="csec">'+sec+'</div>'+L.map(function(r){return '<button class="ck'+(r.on?' on':'')+(r.op?' op':'')+'" data-k="'+esc(r.k)+'" onclick="tick(this.dataset.k)"><span class="cc2">'+(r.on?'✓':'')+'</span><span class="ct">'+esc(r.l)+'</span><span class="cx">'+esc(r.x||'')+'</span></button>'}).join('')});return o+'</div>'}
 function todayTop(){var K=dayKeys(),dn=K.filter(function(q){return itemDone(q,D)}).length,pc=K.length?Math.round(dn/K.length*100):0;
-return '<div class="card dash"><div class="rg">'+ringSvg(pc)+'</div><div class="dtx"><div class="mut">'+(D==TODAY?'Today':'This day')+'</div><b>'+dn+' of '+K.length+' done</b><div class="mut" style="margin-bottom:8px">'+(K.length&&dn==K.length?'All done 🎉':(K.length-dn)+' left')+'</div><button class="g sm" onclick="togTl()">'+(tlOpen?'Done':'Edit tiles')+'</button></div></div>'+(tlOpen?'<div class="card"><div class="mut" style="margin-bottom:8px">Choose the tiles to show.</div><div class="chips">'+TLO.map(function(t){var on=TL().indexOf(t[0])>=0;return '<button class="'+(on?'on':'')+'" data-k="'+t[0]+'" onclick="togTile(this.dataset.k)">'+(on?'✓ ':'')+t[1]+'</button>'}).join('')+'</div></div>':'<div class="tiles">'+TL().map(tileHtml).join('')+'</div>')+checkBlock()+'<div class="csec" style="margin-top:16px">Details</div>'}
+return (D==TODAY?wuduBar():'')+'<div class="card dash"><div class="rg">'+ringSvg(pc)+'</div><div class="dtx"><div class="mut">'+(D==TODAY?'Today':'This day')+'</div><b>'+dn+' of '+K.length+' done</b><div class="mut" style="margin-bottom:8px">'+(K.length&&dn==K.length?'All done 🎉':(K.length-dn)+' left')+'</div><button class="g sm" onclick="togTl()">'+(tlOpen?'Done':'Edit tiles')+'</button></div></div>'+(tlOpen?'<div class="card"><div class="mut" style="margin-bottom:8px">Choose the tiles to show.</div><div class="chips">'+TLO.map(function(t){var on=TL().indexOf(t[0])>=0;return '<button class="'+(on?'on':'')+'" data-k="'+t[0]+'" onclick="togTile(this.dataset.k)">'+(on?'✓ ':'')+t[1]+'</button>'}).join('')+'</div></div>':'<div class="tiles">'+TL().map(tileHtml).join('')+'</div>')+checkBlock()+'<div class="csec" style="margin-top:16px">Details</div>'}
 /* offline storage */
 var DB=null,UID=null,ready=false;
 function setStat(){var d=S.lb?Math.floor((Date.now()-S.lb)/864e5):null;STT='\ud83d\udcbe Saved on this device \u00b7 '+(d===null?'never backed up \u26a0\ufe0f':d===0?'backed up today':'backed up '+d+'d ago'+(d>=7?' \u26a0\ufe0f':''));var e=$('sy');if(e)e.textContent=STT}
